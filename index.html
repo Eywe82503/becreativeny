@@ -91,6 +91,11 @@ a.back{display:inline-block;margin-bottom:14px;font-weight:600;color:#0f8f8b;tex
 .item .cue{margin-top:12px;font:600 14px Poppins,sans-serif;color:var(--teal)}
 footer{border-top:1px solid var(--line)}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--soft);font-size:14px}
+.hero.mini{padding-block:22px}
+.hero.mini .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px 28px;flex-wrap:wrap}
+.hero.mini h1{font-size:clamp(28px,4vw,40px);margin:0 0 4px}
+.hero.mini p{margin:0;font-size:16px;max-width:640px}
+#make{padding-top:28px}
 @media(max-width:760px){.hero .wrap,.contact .wrap{grid-template-columns:minmax(0,1fr)}.links a{padding:10px 8px}}
 @media(prefers-reduced-motion:no-preference){.spark{animation:tw 3s ease-in-out infinite}.spark.b{animation-delay:1.2s}@keyframes tw{50%{opacity:.35}}}
 </style>
@@ -101,54 +106,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
   <div class="links"><a href="#make">What we make</a><a href="#order">How to order</a><a href="#contact">Contact</a><a class="call" href="tel:+18452488250">Call us</a></div>
 </div></nav>
 
-<header class="band hero" id="home"><div class="wrap">
+<header class="band hero mini" id="home"><div class="wrap">
   <div>
-    <div class="tag">Custom products &amp; creations</div>
-    <h1>Custom products, packaging, printing and design, made your way</h1>
-    <p>BE Creative designs and produces custom items for shuls, schools, organizations, businesses and simchas. You bring the idea, we handle the design, the sourcing and the delivery.</p>
-    <div class="btns"><a class="btn main" href="tel:+18452488250">Call (845) 248-8250</a><a class="btn alt" href="#make">See what we make</a></div>
+    <h1>BE Creative</h1>
+    <p>Custom products, packaging, printing and Judaica for shuls, schools, organizations, businesses and simchas.</p>
   </div>
-  <div class="art" aria-hidden="true">
-    <svg viewBox="0 0 520 420">
-      <ellipse cx="270" cy="392" rx="230" ry="18" fill="#0b6f6c"/>
-      <!-- shopping bag -->
-      <path d="M70 170h150l14 220H56z" fill="#fbfaf6"/>
-      <path d="M220 170l14 220h-30l-10-220z" fill="#e3e0d6"/>
-      <path d="M105 172c0-44 20-66 40-66s40 22 40 66" fill="none" stroke="#1e2a4a" stroke-width="7" stroke-linecap="round"/>
-      <circle cx="145" cy="262" r="38" fill="#20b8b4"/>
-      <path d="M131 244c6-4 22-6 26 4s-10 14-14 14c8 0 18 4 14 14s-22 8-28 2M136 244l-4 36" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
-      <rect x="92" y="320" width="106" height="8" rx="4" fill="#f47a5a"/>
-      <!-- big gift box -->
-      <path d="M250 232h200v158H250z" fill="#f47a5a"/>
-      <path d="M450 232h22v158h-22z" fill="#d9603f"/>
-      <path d="M240 198h222v38H240z" fill="#ff9476"/>
-      <path d="M462 198h18v38h-18z" fill="#e06b4b"/>
-      <path d="M338 198h28v192h-28z" fill="#f6b942"/>
-      <path d="M352 196c-30-46-82-38-70-8 8 20 50 12 70 8zM352 196c30-46 82-38 70-8-8 20-50 12-70 8z" fill="#f6b942"/>
-      <path d="M352 196c-26-30-56-28-56-12" fill="none" stroke="#d99a1f" stroke-width="4"/>
-      <!-- small jewelry box -->
-      <path d="M392 120h96v62h-96z" fill="#1e2a4a"/>
-      <path d="M386 100h108v26H386z" fill="#2e3d66"/>
-      <path d="M432 100h16v82h-16z" fill="#20b8b4"/>
-      <!-- pishke -->
-      <path d="M264 120h84v74h-84z" fill="#20b8b4"/>
-      <path d="M348 120h12v74h-12z" fill="#13918d"/>
-      <path d="M258 104h108v20H258z" fill="#7fe0dc"/>
-      <rect x="290" y="111" width="44" height="6" rx="3" fill="#1e2a4a"/>
-      <circle cx="306" cy="158" r="14" fill="none" stroke="#fff" stroke-width="5"/>
-      <!-- sparkles -->
-      <path class="spark" d="M222 52l7 18 18 7-18 7-7 18-7-18-18-7 18-7z" fill="#f6b942"/>
-      <path class="spark b" d="M458 40l5 12 12 5-12 5-5 12-5-12-12-5 12-5z" fill="#f6b942"/>
-      <circle cx="60" cy="110" r="8" fill="#f47a5a"/><circle cx="495" cy="250" r="7" fill="#fbfaf6"/><circle cx="300" cy="62" r="6" fill="#fbfaf6"/>
-    </svg>
-  </div>
+  <a class="btn main" href="tel:+18452488250">Call us (845) 248-8250</a>
 </div></header>
-
-<div class="band facts" style="padding-block:24px"><div class="wrap">
-  <div><b>Made to order</b><span>Every piece is built around your request</span></div>
-  <div><b>Design and production</b><span>Artwork and making handled together</span></div>
-  <div><b>Shipping available</b><span>Shipped to you or handed over in person</span></div>
-</div></div>
 
 <section class="band" id="make"><div class="wrap">
   <h2>What we make</h2>
