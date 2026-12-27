@@ -67,11 +67,14 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px
 .ci .blank{color:#9aa2b8;font-style:italic;font-weight:500}
 .work .group{margin-top:30px}
 .work .group h3{font-size:22px;margin:0 0 14px}
-.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:18px}
+.photos{align-items:start;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:18px}
 .photos figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
 .photos .frame{aspect-ratio:1/1;background:#fff;display:flex;align-items:center;justify-content:center}
 .photos img{width:100%;height:100%;object-fit:contain;display:block}
-.photos img.small{width:auto;height:auto;max-width:100%;max-height:100%}
+.photos .pair{flex-direction:column;gap:8px;padding:14px}
+.photos .pair div{flex:1;min-height:0;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.photos .pair img{width:100%;height:auto;max-height:calc(100% - 22px);object-fit:contain}
+.photos .pair span{font-size:13px;color:#6a7390}
 .photos figcaption{padding:12px 16px;color:var(--soft);font-size:15px}
 footer{border-top:1px solid var(--line)}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--soft);font-size:14px}
@@ -175,8 +178,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
     <h3>Tzedakah bags</h3>
     <div class="photos">
       <figure><div class="frame"><img src="images/tzedakah-bag-beige.jpg" alt="Beige zippered tzedakah bag printed with a black Keren Hatzole seal" loading="lazy"></div><figcaption>Printed tzedakah bag, 9 x 9 inches</figcaption></figure>
-      <figure><div class="frame"><img class="small" src="images/tzedakah-bag-brown-front.jpg" alt="Front of a brown tzedakah bag with a gold Keren Hatzole seal" loading="lazy"></div><figcaption>Brown tzedakah bag with gold seal, 6 x 4 inches (front)</figcaption></figure>
-      <figure><div class="frame"><img src="images/tzedakah-bag-brown-back.jpg" alt="Back of the brown tzedakah bag with a carrying strap" loading="lazy"></div><figcaption>Brown tzedakah bag with gold seal, 6 x 4 inches (back)</figcaption></figure>
+      <figure><div class="frame pair"><div><img src="images/tzedakah-bag-brown-front.jpg" alt="Front of a brown tzedakah bag with a gold Keren Hatzole seal" loading="lazy"><span>Front</span></div><div><img src="images/tzedakah-bag-brown-back.jpg" alt="Back of the same brown tzedakah bag, with a carrying strap" loading="lazy"><span>Back</span></div></div><figcaption>Brown tzedakah bag with gold seal, 6 x 4 inches</figcaption></figure>
       <figure><div class="frame"><img src="images/tzedakah-bag-velvet.jpg" alt="Two black velvet tzedakah bags with a gold embroidered Keren Hatzole seal" loading="lazy"></div><figcaption>Velvet tzedakah bag with embroidered seal, 9 x 9 inches</figcaption></figure>
     </div>
   </div>
