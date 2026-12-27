@@ -67,20 +67,27 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px
 .ci small{display:block;font-weight:500;color:#6a7390;font-size:14px}
 .ci strong{font:600 18px Poppins,sans-serif}
 .ci .blank{color:#9aa2b8;font-style:italic;font-weight:500}
-.work .group{margin-top:30px}
+.work .group{margin-top:34px;scroll-margin-top:80px}
 .work .group h3{font-size:22px;margin:0 0 14px}
-.photos{align-items:start;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:18px}
+.work .soon{color:var(--soft);margin:0}
+.photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media(max-width:900px){.photos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.photos{grid-template-columns:minmax(0,1fr)}}
 .photos figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
-.photos .frame{aspect-ratio:1/1;background:#fff;display:flex;align-items:center;justify-content:center}
-.photos img{width:100%;height:100%;object-fit:contain;display:block}
-.photos .pair{flex-direction:column;gap:8px;padding:14px}
-.photos .pair div{flex:1;min-height:0;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
-.photos .pair img{width:100%;height:auto;max-height:calc(100% - 22px);object-fit:contain}
+.photos .frame{aspect-ratio:1/1;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:12px;box-sizing:border-box}
+.photos .frame img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block}
+.photos .pair{display:grid;grid-template-rows:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.photos .pair.side{grid-template-rows:none;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.photos .pair div{min-height:0;min-width:0;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.photos .pair img{max-height:calc(100% - 20px)}
 .photos .pair span{font-size:13px;color:#6a7390}
-.photos .pair.side{flex-direction:row;align-items:center}
-.photos .pair.side div{height:100%}
-.photos figcaption{padding:12px 16px;color:var(--soft);font-size:15px}
+.photos figcaption{padding:12px 16px;color:var(--soft);font-size:15px;flex:1}
 .photos .num{color:var(--coral);font-weight:600;margin-right:4px}
+a.item{text-decoration:none;color:inherit;display:flex;flex-direction:column;transition:border-color .15s,transform .15s}
+a.item:hover,a.item:focus-visible{border-color:var(--teal);transform:translateY(-2px)}
+a.item:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+a.item p{flex:1}
+.item .cue{margin-top:12px;font:600 14px Poppins,sans-serif;color:var(--teal)}
 footer{border-top:1px solid var(--line)}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--soft);font-size:14px}
 @media(max-width:760px){.hero .wrap,.contact .wrap{grid-template-columns:minmax(0,1fr)}.links a{padding:10px 8px}}
@@ -146,49 +153,53 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
   <h2>What we make</h2>
   <p>Every piece is made to order, in the quantity you need, with your logo, name or message.</p>
   <div class="grid">
-    <div class="item">
+    <a class="item" href="#w-branded-giveaways">
       <svg viewBox="0 0 52 52"><rect x="8" y="18" width="36" height="28" rx="3" fill="#f47a5a"/><rect x="6" y="12" width="40" height="9" rx="2" fill="#ff9476"/><rect x="23" y="12" width="6" height="34" fill="#f6b942"/></svg>
-      <h3>Branded giveaways</h3><p>Fans, toys and small gifts printed for events, campaigns and dinners.</p></div>
-    <div class="item">
+      <h3>Branded giveaways</h3><p>Fans, toys and small gifts printed for events, campaigns and dinners.</p><span class="cue">Photos coming soon &rarr;</span></a>
+    <a class="item" href="#w-tzedakah-bags">
       <svg viewBox="0 0 52 52"><rect x="10" y="14" width="28" height="30" rx="3" fill="#20b8b4"/><rect x="38" y="14" width="5" height="30" fill="#13918d"/><rect x="18" y="20" width="14" height="4" rx="2" fill="#1e2a4a"/><circle cx="24" cy="33" r="5" fill="none" stroke="#fff" stroke-width="3"/></svg>
-      <h3>Tzedakah bags</h3><p>Printed <span lang="yi">צדקה בייטל</span> with your organization's logo, in any size.</p></div>
-    <div class="item">
+      <h3>Tzedakah bags</h3><p>Printed <span lang="yi">צדקה בייטל</span> with your organization's logo, in any size.</p><span class="cue">See examples &rarr;</span></a>
+    <a class="item" href="#w-tefillin-bags">
       <svg viewBox="0 0 52 52"><rect x="10" y="14" width="28" height="30" rx="3" fill="#1e2a4a"/><rect x="38" y="14" width="5" height="30" fill="#2e3d66"/><rect x="18" y="20" width="14" height="4" rx="2" fill="#1e2a4a"/><circle cx="24" cy="33" r="5" fill="none" stroke="#fff" stroke-width="3"/></svg>
-      <h3>Tefillin bags</h3><p>Velvet or leather tefillin bags, embroidered with a name or design.</p></div>
-    <div class="item">
+      <h3>Tefillin bags</h3><p>Velvet or leather tefillin bags, embroidered with a name or design.</p><span class="cue">See examples &rarr;</span></a>
+    <a class="item" href="#w-pishkes">
       <svg viewBox="0 0 52 52"><rect x="10" y="14" width="28" height="30" rx="3" fill="#f47a5a"/><rect x="38" y="14" width="5" height="30" fill="#d9603f"/><rect x="18" y="20" width="14" height="4" rx="2" fill="#1e2a4a"/><circle cx="24" cy="33" r="5" fill="none" stroke="#fff" stroke-width="3"/></svg>
-      <h3>Pishkes</h3><p>Leather or velvet pishkes, made with your name or logo.</p></div>
-    <div class="item">
+      <h3>Pishkes</h3><p>Leather or velvet pishkes, made with your name or logo.</p><span class="cue">Photos coming soon &rarr;</span></a>
+    <a class="item" href="#w-bencher-cards">
       <svg viewBox="0 0 52 52"><rect x="10" y="14" width="28" height="30" rx="3" fill="#f6b942"/><rect x="38" y="14" width="5" height="30" fill="#d99a1f"/><rect x="18" y="20" width="14" height="4" rx="2" fill="#1e2a4a"/><circle cx="24" cy="33" r="5" fill="none" stroke="#fff" stroke-width="3"/></svg>
-      <h3>Bencher cards</h3><p>Printed bencher cards for simchas, shuls and events.</p></div>
-    <div class="item">
+      <h3>Bencher cards</h3><p>Printed bencher cards for simchas, shuls and events.</p><span class="cue">Photos coming soon &rarr;</span></a>
+    <a class="item" href="#w-acrylic-judaica">
       <svg viewBox="0 0 52 52"><rect x="8" y="22" width="36" height="6" rx="1.5" fill="#bfe9e7" stroke="#13918d" stroke-width="2"/><rect x="11" y="28" width="4" height="10" rx="1" fill="#f6b942"/><rect x="37" y="28" width="4" height="10" rx="1" fill="#f6b942"/><path d="M14 12h24" stroke="#13918d" stroke-width="2" stroke-dasharray="3 3"/></svg>
-      <h3>Acrylic Judaica</h3><p>Acrylic challah boards, havdalah sets and more, printed with your text or logo.</p></div>
-    <div class="item">
+      <h3>Acrylic Judaica</h3><p>Acrylic challah boards, havdalah sets and more, printed with your text or logo.</p><span class="cue">See examples &rarr;</span></a>
+    <a class="item" href="#w-custom-boxes">
       <svg viewBox="0 0 52 52"><path d="M8 18l18-8 18 8v20l-18 8-18-8z" fill="#f6b942"/><path d="M8 18l18 8 18-8M26 26v20" fill="none" stroke="#d99a1f" stroke-width="2.5"/></svg>
-      <h3>Custom boxes</h3><p>Shipping and gift boxes with fitted inserts, made to fit what goes inside.</p></div>
-    <div class="item">
+      <h3>Custom boxes</h3><p>Shipping and gift boxes with fitted inserts, made to fit what goes inside.</p><span class="cue">See examples &rarr;</span></a>
+    <a class="item" href="#w-bags">
       <svg viewBox="0 0 52 52"><path d="M10 18h32l-3 28H13z" fill="#1e2a4a"/><path d="M18 19c0-9 4-12 8-12s8 3 8 12" fill="none" stroke="#1e2a4a" stroke-width="3"/><rect x="11" y="36" width="30" height="4" fill="#f6b942"/></svg>
-      <h3>Bags</h3><p>Branded tote and shopping bags for stores, events, simchas and organizations.</p></div>
-    <div class="item">
+      <h3>Bags</h3><p>Branded tote and shopping bags for stores, events, simchas and organizations.</p><span class="cue">See examples &rarr;</span></a>
+    <a class="item" href="#w-garment-bags">
       <svg viewBox="0 0 52 52"><path d="M22 10c0-4 8-4 8 0" fill="none" stroke="#1e2a4a" stroke-width="3"/><path d="M14 22c0-8 5-12 12-12s12 4 12 12v22H14z" fill="#1e2a4a" stroke="#20b8b4" stroke-width="2.5"/><path d="M26 12v32" stroke="#20b8b4" stroke-width="1.5" stroke-dasharray="2 2"/></svg>
-      <h3>Garment bags</h3><p>Zippered garment bags printed with your store's logo, in long and short sizes.</p></div>
-    <div class="item">
+      <h3>Garment bags</h3><p>Zippered garment bags printed with your store's logo, in long and short sizes.</p><span class="cue">See examples &rarr;</span></a>
+    <a class="item" href="#w-logo-and-design">
       <svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="18" fill="#20b8b4"/><path d="M19 18c5-3 13-3 14 3s-6 7-8 7c5 0 11 2 9 8s-13 4-16 1M21 18l-3 18" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></svg>
-      <h3>Logo and design</h3><p>New logos and print-ready files, so everything you order looks the same.</p></div>
-    <div class="item">
+      <h3>Logo and design</h3><p>New logos and print-ready files, so everything you order looks the same.</p><span class="cue">Photos coming soon &rarr;</span></a>
+    <a class="item" href="#w-printed-extras">
       <svg viewBox="0 0 52 52"><rect x="8" y="12" width="26" height="34" rx="3" fill="#fbfaf6" stroke="#1e2a4a" stroke-width="2.5"/><rect x="13" y="18" width="16" height="3" rx="1.5" fill="#f47a5a"/><rect x="13" y="25" width="12" height="3" rx="1.5" fill="#20b8b4"/><rect x="30" y="26" width="14" height="20" rx="4" fill="#f6b942"/></svg>
-      <h3>Printed extras</h3><p>Cards, labels, branded tape and small bottles to finish the package.</p></div>
-    <div class="item">
+      <h3>Printed extras</h3><p>Cards, labels, branded tape and small bottles to finish the package.</p><span class="cue">Photos coming soon &rarr;</span></a>
+    <a class="item" href="#contact">
       <svg viewBox="0 0 52 52"><path d="M26 6l5 13 14 1-11 9 4 14-12-8-12 8 4-14-11-9 14-1z" fill="#f47a5a"/></svg>
-      <h3>Your own idea</h3><p>Have something in mind that isn't listed? Send a picture and we'll find a way to make it.</p></div>
+      <h3>Your own idea</h3><p>Have something in mind that isn't listed? Send a picture and we'll find a way to make it.</p><span class="cue">Tell us your idea &rarr;</span></a>
   </div>
 </div></section>
 
 <section class="band work" id="work"><div class="wrap">
   <h2>Our work</h2>
   <p>A few pieces we've made for customers. Every piece has a number, so you can tell us the number when you call or email and we'll know which one you mean.</p>
-  <div class="group">
+  <div class="group" id="w-branded-giveaways">
+    <h3>Branded giveaways</h3>
+    <p class="soon">Photos coming soon. Call or email us to see samples.</p>
+  </div>
+  <div class="group" id="w-tzedakah-bags">
     <h3>Tzedakah bags</h3>
     <div class="photos">
       <figure><div class="frame"><img src="images/tzedakah-bag-beige.jpg" alt="Beige zippered tzedakah bag printed with a black Keren Hatzole seal" loading="lazy"></div><figcaption><b class="num">#101</b> Printed tzedakah bag, 9 x 9 inches</figcaption></figure>
@@ -196,27 +207,41 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
       <figure><div class="frame"><img src="images/tzedakah-bag-velvet.jpg" alt="Two black velvet tzedakah bags with a gold embroidered Keren Hatzole seal" loading="lazy"></div><figcaption><b class="num">#103</b> Velvet tzedakah bag with embroidered seal, 9 x 9 inches</figcaption></figure>
     </div>
   </div>
-  <div class="group">
+  <div class="group" id="w-tefillin-bags">
     <h3>Tefillin bags</h3>
     <div class="photos">
       <figure><div class="frame pair"><div><img src="images/tefillin-bag-crown.jpg" alt="Black velvet tefillin bag with an embroidered gold and silver crown and a name" loading="lazy"><span>Design</span></div><div><img src="images/tefillin-bag-crown-photo.jpg" alt="The same velvet tefillin bag photographed on a table" loading="lazy"><span>Finished bag</span></div></div><figcaption><b class="num">#201</b> Velvet tefillin bag with embroidered crown, 4 x 4 inches</figcaption></figure>
       <figure><div class="frame"><img src="images/tefillin-bag-leather-crown.jpg" alt="Black leather tefillin bag with a gold embroidered crown, a name and side stripes" loading="lazy"></div><figcaption><b class="num">#202</b> Leather tefillin bag with embroidered crown, 3 x 3 inches</figcaption></figure>
     </div>
   </div>
-  <div class="group">
+  <div class="group" id="w-pishkes">
+    <h3>Pishkes</h3>
+    <p class="soon">Photos coming soon. Call or email us to see samples.</p>
+  </div>
+  <div class="group" id="w-bencher-cards">
+    <h3>Bencher cards</h3>
+    <p class="soon">Photos coming soon. Call or email us to see samples.</p>
+  </div>
+  <div class="group" id="w-acrylic-judaica">
     <h3>Acrylic Judaica</h3>
     <div class="photos">
       <figure><div class="frame"><img src="images/havdalah-set.jpg" alt="White marble-look acrylic havdalah tray with two clear acrylic holders" loading="lazy"></div><figcaption><b class="num">#701</b> Acrylic havdalah set</figcaption></figure>
       <figure><div class="frame"><img src="images/challah-board.jpg" alt="Clear acrylic challah board with gold feet, a gold border and a printed seal" loading="lazy"></div><figcaption><b class="num">#702</b> Acrylic challah board</figcaption></figure>
     </div>
   </div>
-  <div class="group">
+  <div class="group" id="w-custom-boxes">
+    <h3>Custom boxes</h3>
+    <div class="photos">
+      <figure><div class="frame pair side"><div><img src="images/box-keren-hatzole.jpg" alt="Cream striped mailer box printed with a seal and Hebrew title" loading="lazy"><span>Box</span></div><div><img src="images/box-insert.jpg" alt="The same box open, with a white foam insert cut to hold a board and a narrow piece" loading="lazy"><span>Foam insert</span></div></div><figcaption><b class="num">#601</b> Printed mailer box with fitted foam insert</figcaption></figure>
+    </div>
+  </div>
+  <div class="group" id="w-bags">
     <h3>Bags</h3>
     <div class="photos">
       <figure><div class="frame"><img src="images/tote-bag-exquisite.jpg" alt="Black tote bag printed with a store logo and a gold band with the store's address and phone" loading="lazy"></div><figcaption><b class="num">#401</b> Printed tote bag with store logo</figcaption></figure>
     </div>
   </div>
-  <div class="group">
+  <div class="group" id="w-garment-bags">
     <h3>Garment bags</h3>
     <div class="photos">
       <figure><div class="frame"><img src="images/garment-bag-long.jpg" alt="Long black garment bag design with light blue trim and a printed store logo, front and back" loading="lazy"></div><figcaption><b class="num">#501</b> Long garment bag, front and back, about 59 inches long</figcaption></figure>
@@ -224,11 +249,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
       <figure><div class="frame"><img src="images/garment-bag-exquisite.jpg" alt="Long brown garment bag design with gold trim and a printed store logo, front and back" loading="lazy"></div><figcaption><b class="num">#503</b> Long garment bag, front and back, about 59 x 26 inches</figcaption></figure>
     </div>
   </div>
-  <div class="group">
-    <h3>Custom boxes</h3>
-    <div class="photos">
-      <figure><div class="frame pair side"><div><img src="images/box-keren-hatzole.jpg" alt="Cream striped mailer box printed with a seal and Hebrew title" loading="lazy"><span>Box</span></div><div><img src="images/box-insert.jpg" alt="The same box open, with a white foam insert cut to hold a board and a narrow piece" loading="lazy"><span>Foam insert</span></div></div><figcaption><b class="num">#601</b> Printed mailer box with fitted foam insert</figcaption></figure>
-    </div>
+  <div class="group" id="w-logo-and-design">
+    <h3>Logo and design</h3>
+    <p class="soon">Photos coming soon. Call or email us to see samples.</p>
+  </div>
+  <div class="group" id="w-printed-extras">
+    <h3>Printed extras</h3>
+    <p class="soon">Photos coming soon. Call or email us to see samples.</p>
   </div>
 </div></section>
 
