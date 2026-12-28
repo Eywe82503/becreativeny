@@ -236,12 +236,17 @@
       try { await store(); } catch (e) { return flash(e.message); }
       var x = await db.get("invoices", id, "*,invoice_items(*),customers(*)"); var it = (x.invoice_items || []).sort(function (a, b) { return a.sort - b.sort; }); var t = totals(it, x.tax_rate); var c = x.customers || {}; var B = C.business || {};
       var p = $("#paper");
-      p.innerHTML = '<div class="hd"><div><img src="../assets/logo.png" alt=""><div><b>' + esc(B.name) + "</b><br>" + (B.lines || []).map(esc).join("<br>") + '</div></div><div style="text-align:right"><h1>INVOICE</h1>#' + x.number + "<br>Date: " + day(x.issue_date) + (x.due_date ? "<br>Due: " + day(x.due_date) : "") +
-        (x.status === "paid" ? '<br><b style="color:#1f7a45">PAID' + (x.paid_on ? " " + day(x.paid_on) : "") + "</b>" : "") + "</div></div><br><b>Bill to</b><br>" + esc(c.name || "") + (c.company ? "<br>" + esc(c.company) : "") +
-        (c.address ? '<br><span style="white-space:pre-wrap">' + esc(c.address) + "</span>" : "") + (c.phone ? "<br>" + esc(c.phone) : "") + (c.email ? "<br>" + esc(c.email) : "") +
-        '<br><br><table><thead><tr><th>Description</th><th>Qty</th><th>Unit price</th><th style="text-align:right">Amount</th></tr></thead><tbody>' +
-        it.map(function (r) { return "<tr><td>" + esc(r.description) + "</td><td>" + esc(r.qty) + "</td><td>" + money(r.unit_price) + '</td><td style="text-align:right">' + money(r.qty * r.unit_price) + "</td></tr>"; }).join("") +
-        '</tbody></table><p class="tot">Subtotal ' + money(t.sub) + (t.tax ? "<br>Tax (" + x.tax_rate + "%) " + money(t.tax) : "") + "<br><b>Total " + money(t.total) + "</b></p>" + (x.notes ? '<p style="white-space:pre-wrap">' + esc(x.notes) + "</p>" : "") + "<p>Thank you for your business!</p>";
+      var dt = function (d) { if (!d) return ""; var x = new Date(d + "T12:00:00"); return (x.getMonth() + 1) + "/" + x.getDate() + "/" + x.getFullYear(); };
+      p.innerHTML = '<h1 class="it">' + esc(B.name || "BE Creative") + " \u2013 Invoice " + x.number + "</h1>" +
+        '<table class="meta"><tr><th>Bill to</th><td>' + esc(c.company || c.name || "") + (c.company && c.name ? "<br>" + esc(c.name) : "") + (c.address ? '<br><span style="white-space:pre-wrap">' + esc(c.address) + "</span>" : "") + "</td></tr>" +
+        "<tr><th>Invoice date</th><td>" + dt(x.issue_date) + "</td></tr>" + (x.due_date ? "<tr><th>Due date</th><td>" + dt(x.due_date) + "</td></tr>" : "") +
+        (x.status === "paid" ? '<tr><th>Paid</th><td><b style="color:#1f7a45">' + (x.paid_on ? dt(x.paid_on) : "Yes") + "</b></td></tr>" : "") + "</table>" +
+        '<table class="lines"><thead><tr><th>Item</th><th class="r">Qty</th><th class="r">Price</th><th class="r">Amount</th></tr></thead><tbody>' +
+        it.map(function (r) { return "<tr><td>" + esc(r.description) + '</td><td class="r">' + esc(r.qty) + '</td><td class="r">' + money(r.unit_price) + '</td><td class="r">' + money(r.qty * r.unit_price) + "</td></tr>"; }).join("") +
+        (t.tax ? '<tr class="sub"><td>Subtotal</td><td></td><td></td><td class="r">' + money(t.sub) + '</td></tr><tr class="sub"><td>Tax (' + x.tax_rate + '%)</td><td></td><td></td><td class="r">' + money(t.tax) + "</td></tr>" : "") +
+        '<tr class="due"><td>Total due</td><td></td><td></td><td class="r">' + money(t.total) + "</td></tr></tbody></table>" +
+        (x.notes ? '<p style="white-space:pre-wrap">' + esc(x.notes) + "</p>" : "") +
+        '<p class="from">' + esc(B.name) + " \u00b7 " + (B.lines || []).map(esc).join(" \u00b7 ") + "</p>";
       p.style.display = "block"; setTimeout(function () { window.print(); p.style.display = "none"; }, 300);
     };
     $("#di").onclick = async function () { if (!confirm("Delete invoice #" + i.number + "? This can't be undone.")) return; await db.del("invoices", "id=eq." + id); location.hash = "#/invoices"; };

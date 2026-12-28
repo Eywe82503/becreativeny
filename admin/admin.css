@@ -32,3 +32,8 @@ textarea{min-height:80px}
 .inv{background:#fff;padding:36px;border:1px solid var(--line);border-radius:14px}
 .inv .hd{display:flex;justify-content:space-between;gap:20px}.inv .hd img{height:70px}.inv h1{font-size:30px;margin:0}
 @media print{.top,.noprint{display:none!important}body{background:#fff}main{padding:0;max-width:none}.inv{border:0;padding:0}}
+.inv h1.it{font-size:22px;margin:0 0 18px}
+.inv table.meta{width:auto;margin-bottom:22px}.inv table.meta th{padding:6px 28px 6px 0;color:var(--ink);font-size:15px;border:0}.inv table.meta td{border:0;padding:6px 0}
+.inv table.lines th{background:#f2efe9;color:var(--ink);font-size:14px}.inv .r{text-align:right}
+.inv tr.due td{font-weight:700;font-size:16px;border-top:2px solid var(--ink);border-bottom:0}.inv tr.sub td{color:var(--mut)}
+.inv p.from{margin-top:30px;color:var(--mut);font-size:13px}

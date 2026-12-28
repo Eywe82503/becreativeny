@@ -39,7 +39,7 @@ create table if not exists quote_items (
   sort int not null default 0
 );
 
-create sequence if not exists invoice_number_seq start 1001;
+create sequence if not exists invoice_number_seq start 2051;  -- your last invoice was 2050
 
 create table if not exists invoices (
   id bigint generated always as identity primary key,
