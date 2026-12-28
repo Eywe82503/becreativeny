@@ -90,3 +90,8 @@ grant usage on sequence invoice_number_seq to authenticated;
 insert into admins(email) values ('info@becreativeny.com') on conflict do nothing;
 revoke execute on function public.is_admin() from public, anon;
 grant execute on function public.is_admin() to authenticated;
+-- table access for the signed-in role (row level security still limits it to the admin)
+grant usage on schema public to anon, authenticated;
+grant select, insert, update, delete on public.customers, public.quotes, public.quote_items, public.invoices, public.invoice_items to authenticated;
+grant select on public.admins to authenticated;
+grant usage, select on all sequences in schema public to authenticated;
