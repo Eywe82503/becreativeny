@@ -41,6 +41,7 @@ Deno.serve(async (req) => {
     if (!user) return new Response(JSON.stringify({ error: "Please sign in again." }), { status: 401, headers: h });
     const { data: ok } = await sb.rpc("is_admin");
     if (!ok) return new Response(JSON.stringify({ error: "This account is not an admin." }), { status: 403, headers: h });
+    if (!Deno.env.get("GITHUB_TOKEN")) throw new Error("The GitHub key isn't added yet, so product changes can't be saved.");
 
     const body = await req.json();
     const products = body.products;

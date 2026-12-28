@@ -39,7 +39,7 @@ create table if not exists quote_items (
   sort int not null default 0
 );
 
-create sequence if not exists invoice_number_seq start 2051;  -- your last invoice was 2050
+create sequence if not exists invoice_number_seq start 2051;
 
 create table if not exists invoices (
   id bigint generated always as identity primary key,
@@ -86,3 +86,7 @@ create policy website_insert on quotes for insert to anon
   with check (source = 'website' and status = 'new' and customer_id is null and notes is null and tax_rate = 0);
 grant insert on quotes to anon;
 grant usage on sequence invoice_number_seq to authenticated;
+
+insert into admins(email) values ('info@becreativeny.com') on conflict do nothing;
+revoke execute on function public.is_admin() from public, anon;
+grant execute on function public.is_admin() to authenticated;
