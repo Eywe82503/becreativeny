@@ -138,6 +138,15 @@ a.back{color:var(--teal)}
 .photos .frame.icon{background:#faf7f2;padding:0}
 .photos .frame.icon img{width:100%;height:100%;max-width:none;max-height:none}
 .catmenu a{flex:0 0 auto;white-space:nowrap}
+.more-btn{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);background:var(--coral,#f47a5a);color:#fff;border:0;border-radius:999px;padding:8px 16px;font:600 14px Poppins,sans-serif;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.18)}
+.photos .frame.icon{position:relative}
+.lb{position:fixed;inset:0;background:rgba(20,28,40,.88);display:none;align-items:center;justify-content:center;z-index:50}
+.lb.open{display:flex}
+.lb .stage{width:min(90vw,640px);aspect-ratio:1/1;background:#faf7f2;border-radius:24px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.lb .stage img,.lb .stage video{width:100%;height:100%;object-fit:contain;display:block}
+.lb button{position:absolute;background:#fff;color:#1e2a4a;border:0;border-radius:999px;width:46px;height:46px;font:700 22px Poppins,sans-serif;cursor:pointer}
+.lb .prev{left:max(2vw,8px)}.lb .next{right:max(2vw,8px)}.lb .close{top:16px;right:16px}
+.lb .count{position:absolute;bottom:20px;left:0;right:0;text-align:center;color:#fff;font:500 14px Poppins,sans-serif}
 </style>
 </head>
 <body>
@@ -155,9 +164,9 @@ a.back{color:var(--teal)}
   <p>Velvet or leather bags, embroidered with a name, crown or your own design. Every piece has a number, so you can tell us the number when you call or email and we'll know which one you mean.</p>
   <div class="group">
     <div class="photos">
-      <figure><div class="frame icon"><img src="../images/bx-201.jpg" alt="Black velvet tefillin bag with an embroidered gold and silver crown and a name / The same velvet tefillin bag photographed on a table"></div><figcaption><b class="num">#201</b> Velvet tefillin bag with embroidered crown, 4 x 4 inches</figcaption></figure>
-      <figure><div class="frame icon"><img src="../images/bx-202b.jpg" alt="Black leather tefillin bag with a gold embroidered crown, a name and side stripes"></div><figcaption><b class="num">#202</b> Leather tefillin bag with embroidered crown, 3 x 3 inches</figcaption></figure>
-          <figure><div class="frame icon"><img src="../images/bx-203.jpg" alt="Black velvet zippered tefillin bag with a gold embroidered crown, crossed gold stripes and a name"></div><figcaption><b class="num">#203</b> Velvet tefillin bag with crown and stripes, 3 x 3 inches</figcaption></figure>
+      <figure><div class="frame icon"><img src="../images/m2-201.jpg" alt="Black velvet tefillin bag with an embroidered gold and silver crown and a name"><button type="button" class="more-btn" data-more="[{&quot;s&quot;: &quot;../images/m2-201.jpg&quot;}, {&quot;s&quot;: &quot;../images/m2-201-1.jpg&quot;}]">See more (2)</button></div><figcaption><b class="num">#201</b> Velvet tefillin bag with embroidered crown, 4 x 4 inches</figcaption></figure>
+      <figure><div class="frame icon"><img src="../images/m2-202.jpg" alt="Black leather tefillin bag with a gold embroidered crown, a name and side stripes"></div><figcaption><b class="num">#202</b> Leather tefillin bag with embroidered crown, 3 x 3 inches</figcaption></figure>
+          <figure><div class="frame icon"><img src="../images/m2-203.jpg" alt="Black velvet zippered tefillin bag with a gold embroidered crown, crossed gold stripes and a name"><button type="button" class="more-btn" data-more="[{&quot;s&quot;: &quot;../images/m2-203.jpg&quot;}, {&quot;s&quot;: &quot;../images/m2-203-1.jpg&quot;}]">See more (2)</button></div><figcaption><b class="num">#203</b> Velvet tefillin bag with crown and stripes, 3 x 3 inches</figcaption></figure>
     </div>
   </div>
 </div></section>
@@ -177,5 +186,21 @@ a.back{color:var(--teal)}
 <footer class="band" style="padding-block:22px"><div class="wrap">
   <span>BE Creative, custom products &amp; creations</span><span>becreativeny.com</span>
 </div></footer>
+<div class="lb" id="lb" role="dialog" aria-label="More pictures"><button class="close" aria-label="Close">&times;</button><button class="prev" aria-label="Previous">&#8249;</button><div class="stage" id="lbStage"></div><button class="next" aria-label="Next">&#8250;</button><div class="count" id="lbCount"></div></div>
+<script>
+(function(){var lb=document.getElementById('lb'),st=document.getElementById('lbStage'),ct=document.getElementById('lbCount'),items=[],i=0;
+function show(){var it=items[i];st.innerHTML='';var el;
+ if(it.v){el=document.createElement('video');el.src=it.v;el.poster=it.p||'';el.muted=true;el.loop=true;el.autoplay=true;el.playsInline=true;el.controls=true;
+  el.onerror=function(){var im=document.createElement('img');im.src=it.f;im.alt='';st.innerHTML='';st.appendChild(im);};}
+ else{el=document.createElement('img');el.src=it.s;el.alt='';}
+ st.appendChild(el);ct.textContent=(i+1)+' of '+items.length;}
+document.querySelectorAll('[data-more]').forEach(function(b){b.addEventListener('click',function(){items=JSON.parse(b.getAttribute('data-more'));i=0;show();lb.classList.add('open');});});
+lb.querySelector('.close').onclick=function(){lb.classList.remove('open');st.innerHTML='';};
+lb.querySelector('.prev').onclick=function(){i=(i+items.length-1)%items.length;show();};
+lb.querySelector('.next').onclick=function(){i=(i+1)%items.length;show();};
+lb.addEventListener('click',function(e){if(e.target===lb){lb.classList.remove('open');st.innerHTML='';}});
+document.addEventListener('keydown',function(e){if(!lb.classList.contains('open'))return;if(e.key==='Escape')lb.querySelector('.close').click();if(e.key==='ArrowRight')lb.querySelector('.next').click();if(e.key==='ArrowLeft')lb.querySelector('.prev').click();});
+})();
+</script>
 </body>
 </html>
