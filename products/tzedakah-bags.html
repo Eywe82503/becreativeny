@@ -169,12 +169,7 @@ a.back{color:var(--teal)}
   <h2>Tzedakah Bags (Pishkes)</h2>
   <p>Tzedakah bags (<span lang="yi">צדקה בייטל</span>), printed or embroidered with your organization's logo or name, in any size. Every piece has a number. Mention it when you call, email or request a quote, so we know which one you mean.</p>
   <div class="group">
-    <div class="photos">
-      <figure><div class="frame icon"><img src="../images/m2-101.jpg" alt="Beige zippered tzedakah bag printed with a black Keren Hatzole seal"><button type="button" class="more-btn" data-more="[{&quot;s&quot;: &quot;../images/m2-101.jpg&quot;}, {&quot;s&quot;: &quot;../images/m2-101-1.jpg&quot;}]">See more (2)</button></div><figcaption><b class="num">#101</b> Printed tzedakah bag, 9 x 9 inches</figcaption></figure>
-      <figure><div class="frame icon"><img src="../images/m2-102n.jpg" alt="Front of a brown tzedakah bag with a gold Keren Hatzole seal"><button type="button" class="more-btn" data-more="[{&quot;s&quot;: &quot;../images/m2-102n.jpg&quot;}, {&quot;s&quot;: &quot;../images/m2-102-real.jpg&quot;}, {&quot;s&quot;: &quot;../images/m2-102-1.jpg&quot;}]">See more (3)</button></div><figcaption><b class="num">#102</b> Brown tzedakah bag with a gold seal, 6 x 4 inches</figcaption></figure>
-      <figure><div class="frame icon"><img src="../images/m2-103.jpg" alt="Two black velvet tzedakah bags with a gold embroidered Keren Hatzole seal"><button type="button" class="more-btn" data-more="[{&quot;s&quot;: &quot;../images/m2-103.jpg&quot;}, {&quot;s&quot;: &quot;../images/m2-103-1.jpg&quot;}]">See more (2)</button></div><figcaption><b class="num">#103</b> Velvet tzedakah bag with an embroidered seal, 9 x 9 inches</figcaption></figure>
-      <figure><div class="frame icon"><img src="../images/m2-104.jpg" alt="Brown zippered tzedakah bags printed in gold with the Ezra V'Yeutz logo, in a large and a small size"><button type="button" class="more-btn" data-more="[{&quot;s&quot;: &quot;../images/m2-104.jpg&quot;}, {&quot;s&quot;: &quot;../images/m2-104-1.jpg&quot;}, {&quot;s&quot;: &quot;../images/m2-104-2.jpg&quot;}]">See more (3)</button></div><div class="sizes"><button type="button" class="on" data-img="../images/m2-104.jpg" data-note="9 x 9 inches">9 x 9 in</button><button type="button" data-img="../images/m2-104-1.jpg" data-note="3 x 3 inches">3 x 3 in</button></div><figcaption><b class="num">#104</b> Printed tzedakah bag in 3 x 3 or 9 x 9 inches. Showing: <span class="size-note">9 x 9 inches</span></figcaption></figure>
-    </div>
+    <div class="photos" data-cat="tzedakah-bags"></div>
   </div>
 </div></section>
 
@@ -194,21 +189,6 @@ a.back{color:var(--teal)}
   <span>BE Creative · Custom products and creations</span><span>becreativeny.com</span>
 </div></footer>
 <div class="lb" id="lb" role="dialog" aria-label="More pictures"><button class="close" aria-label="Close">&times;</button><button class="prev" aria-label="Previous">&#8249;</button><div class="stage" id="lbStage"></div><button class="next" aria-label="Next">&#8250;</button><div class="count" id="lbCount"></div></div>
-<script>
-(function(){var lb=document.getElementById('lb'),st=document.getElementById('lbStage'),ct=document.getElementById('lbCount'),items=[],i=0;
-function show(){var it=items[i];st.innerHTML='';var el;
- if(it.v){el=document.createElement('video');el.src=it.v;el.poster=it.p||'';el.muted=true;el.loop=true;el.autoplay=true;el.playsInline=true;el.controls=true;
-  el.onerror=function(){var im=document.createElement('img');im.src=it.f;im.alt='';st.innerHTML='';st.appendChild(im);};}
- else{el=document.createElement('img');el.src=it.s;el.alt='';}
- st.appendChild(el);ct.textContent=(i+1)+' of '+items.length;}
-document.querySelectorAll('[data-more]').forEach(function(b){b.addEventListener('click',function(){items=JSON.parse(b.getAttribute('data-more'));i=0;show();lb.classList.add('open');});});
-lb.querySelector('.close').onclick=function(){lb.classList.remove('open');st.innerHTML='';};
-lb.querySelector('.prev').onclick=function(){i=(i+items.length-1)%items.length;show();};
-lb.querySelector('.next').onclick=function(){i=(i+1)%items.length;show();};
-lb.addEventListener('click',function(e){if(e.target===lb){lb.classList.remove('open');st.innerHTML='';}});
-document.addEventListener('keydown',function(e){if(!lb.classList.contains('open'))return;if(e.key==='Escape')lb.querySelector('.close').click();if(e.key==='ArrowRight')lb.querySelector('.next').click();if(e.key==='ArrowLeft')lb.querySelector('.prev').click();});
-})();
-</script>
-<script>document.querySelectorAll(".sizes").forEach(function(g){var fig=g.closest("figure"),img=fig.querySelector(".frame img"),note=fig.querySelector(".size-note");g.querySelectorAll("button").forEach(function(b){b.addEventListener("click",function(){g.querySelectorAll("button").forEach(function(x){x.classList.remove("on")});b.classList.add("on");img.src=b.dataset.img;note.textContent=b.dataset.note;});});});</script>
+<script src="../assets/site.js" data-base="../"></script>
 </body>
 </html>

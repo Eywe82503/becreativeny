@@ -150,6 +150,9 @@ a.back{color:var(--teal)}
 .lb button{position:absolute;background:#fff;color:#1e2a4a;border:0;border-radius:999px;width:46px;height:46px;font:700 22px Poppins,sans-serif;cursor:pointer}
 .lb .prev{left:max(2vw,8px)}.lb .next{right:max(2vw,8px)}.lb .close{top:16px;right:16px}
 .lb .count{position:absolute;bottom:20px;left:0;right:0;text-align:center;color:#fff;font:500 14px Poppins,sans-serif}
+.sizes{display:flex;gap:8px;padding:10px 14px 0}
+.sizes button{border:1.5px solid var(--teal,#20b8b4);background:#fff;color:var(--teal,#20b8b4);border-radius:999px;padding:5px 12px;font:600 13px Poppins,sans-serif;cursor:pointer}
+.sizes button.on{background:var(--teal,#20b8b4);color:#fff}
 </style>
 </head>
 <body>
@@ -166,9 +169,7 @@ a.back{color:var(--teal)}
   <h2>Bencher Cards</h2>
   <p>Printed bencher cards for your simcha, shul or event, with your names and date. Every piece has a number. Mention it when you call, email or request a quote, so we know which one you mean.</p>
   <div class="group">
-    <div class="photos">
-      <figure><div class="frame icon"><img src="../images/m2-301.jpg" alt="Printed bar mitzvah bencher card with Yiddish and Hebrew text and a tefillin drawing"><button type="button" class="more-btn" data-more="[{&quot;s&quot;: &quot;../images/m2-301.jpg&quot;}, {&quot;s&quot;: &quot;../images/m2-301-1.jpg&quot;}]">See more (2)</button></div><figcaption><b class="num">#301</b> Printed bar mitzvah bencher card</figcaption></figure>
-    </div>
+    <div class="photos" data-cat="bencher-cards"></div>
   </div>
 </div></section>
 
@@ -188,20 +189,6 @@ a.back{color:var(--teal)}
   <span>BE Creative · Custom products and creations</span><span>becreativeny.com</span>
 </div></footer>
 <div class="lb" id="lb" role="dialog" aria-label="More pictures"><button class="close" aria-label="Close">&times;</button><button class="prev" aria-label="Previous">&#8249;</button><div class="stage" id="lbStage"></div><button class="next" aria-label="Next">&#8250;</button><div class="count" id="lbCount"></div></div>
-<script>
-(function(){var lb=document.getElementById('lb'),st=document.getElementById('lbStage'),ct=document.getElementById('lbCount'),items=[],i=0;
-function show(){var it=items[i];st.innerHTML='';var el;
- if(it.v){el=document.createElement('video');el.src=it.v;el.poster=it.p||'';el.muted=true;el.loop=true;el.autoplay=true;el.playsInline=true;el.controls=true;
-  el.onerror=function(){var im=document.createElement('img');im.src=it.f;im.alt='';st.innerHTML='';st.appendChild(im);};}
- else{el=document.createElement('img');el.src=it.s;el.alt='';}
- st.appendChild(el);ct.textContent=(i+1)+' of '+items.length;}
-document.querySelectorAll('[data-more]').forEach(function(b){b.addEventListener('click',function(){items=JSON.parse(b.getAttribute('data-more'));i=0;show();lb.classList.add('open');});});
-lb.querySelector('.close').onclick=function(){lb.classList.remove('open');st.innerHTML='';};
-lb.querySelector('.prev').onclick=function(){i=(i+items.length-1)%items.length;show();};
-lb.querySelector('.next').onclick=function(){i=(i+1)%items.length;show();};
-lb.addEventListener('click',function(e){if(e.target===lb){lb.classList.remove('open');st.innerHTML='';}});
-document.addEventListener('keydown',function(e){if(!lb.classList.contains('open'))return;if(e.key==='Escape')lb.querySelector('.close').click();if(e.key==='ArrowRight')lb.querySelector('.next').click();if(e.key==='ArrowLeft')lb.querySelector('.prev').click();});
-})();
-</script>
+<script src="../assets/site.js" data-base="../"></script>
 </body>
 </html>
