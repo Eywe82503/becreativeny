@@ -44,6 +44,11 @@
    "slug": "branded-giveaways",
    "name": "Promotional Products",
    "blurb": "Desk organizers, LED fans and other items printed with your logo for clients, staff and events."
+  },
+  {
+   "slug": "table-settings",
+   "name": "Table Settings",
+   "blurb": "Woven placemats in many colors to set a beautiful table for Shabbos, Yom Tov and simchas."
   }
  ],
  "items": [
@@ -371,6 +376,22 @@
     },
     {
      "s": "images/bx-903b.jpg"
+    }
+   ],
+   "sizes": []
+  },
+  {
+   "num": "1001",
+   "cat": "table-settings",
+   "caption": "Round woven paper placemats in many colors",
+   "alt": "Round woven paper placemats fanned out in many colors, with a white plate and a gold fork and knife",
+   "main": "images/m2-904m.jpg",
+   "more": [
+    {
+     "s": "images/m2-904.jpg"
+    },
+    {
+     "s": "images/m2-904-1.jpg"
     }
    ],
    "sizes": []
