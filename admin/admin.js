@@ -140,7 +140,7 @@
     shell("quotes", '<div class="row"><h1>Quote Q-' + q.id + '</h1>' + pill(q.status) + '<span class="sp"></span><a href="#/quotes">← All quotes</a></div>' +
       (q.source === "website" ? '<div class="card"><h2 style="margin-top:0">Request from the website</h2><div class="grid">' +
         [["Name", q.contact_name], ["Phone", q.contact_phone], ["Email", q.contact_email], ["Item number", q.item_number], ["How many", q.quantity], ["Needed by", q.needed_by]].map(function (x) { return "<div><label>" + x[0] + "</label>" + esc(x[1] || "—") + "</div>"; }).join("") +
-        '</div><p style="white-space:pre-wrap">' + esc(q.request) + "</p>" + (q.customer_id ? "" : '<button class="btn ghost" id="mkc">Save as a new customer</button>') + "</div>" : "") +
+        '</div><p style="white-space:pre-wrap">' + esc(q.request) + "</p>" + (q.design_image && /^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(q.design_image) ? '<p><strong>Their design</strong></p><img src="' + q.design_image + '" alt="Design the visitor made" style="max-width:320px;width:100%;border-radius:12px">' : "") + (q.customer_id ? "" : '<button class="btn ghost" id="mkc">Save as a new customer</button>') + "</div>" : "") +
       '<div class="card"><div class="grid"><label>Customer<select id="cust">' + (await customerOptions(q.customer_id)) + '</select></label><label>Status<select id="st">' +
       ["new", "sent", "approved", "lost"].map(function (s) { return '<option value="' + s + '"' + (q.status === s ? " selected" : "") + ">" + s[0].toUpperCase() + s.slice(1) + "</option>"; }).join("") +
       '</select></label><label>Tax %<input id="tax" type="number" step="0.001" value="' + esc(q.tax_rate) + '"></label></div>' +
