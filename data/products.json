@@ -38,7 +38,7 @@
   {
    "slug": "usb-drives",
    "name": "USB Drives",
-   "blurb": "Swivel USB drives, engraved on one side and printed in full color on the other."
+   "blurb": "Swivel and credit-card USB drives, printed or engraved with your logo."
   },
   {
    "slug": "branded-giveaways",
@@ -316,6 +316,19 @@
     },
     {
      "s": "images/m2-801-3.jpg"
+    }
+   ],
+   "sizes": []
+  },
+  {
+   "num": "802",
+   "cat": "usb-drives",
+   "caption": "Credit-card USB drive printed with your logo",
+   "alt": "White credit-card-shaped USB drive with a flip-out plug, printed with the תפארתנו logo",
+   "main": "images/m2-802.jpg",
+   "more": [
+    {
+     "s": "images/m2-802-1.jpg"
     }
    ],
    "sizes": []
