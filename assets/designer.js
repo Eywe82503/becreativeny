@@ -8,7 +8,7 @@
   '.dz-x{position:absolute;top:10px;right:12px;border:0;background:#fff;border-radius:50%;width:38px;height:38px;font-size:22px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15)}'+
   '.dz-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;padding:26px}'+
   '@media(max-width:720px){.dz-in{grid-template-columns:1fr;padding:18px}}'+
-  '.dz h2{font:700 24px Poppins,sans-serif;margin:0 0 4px}.dz p.s{margin:0 0 14px;color:#56607a}'+
+  '.dz h2{font:700 24px Poppins,sans-serif;margin:0 0 4px;padding-right:40px}.dz p.s{margin:0 0 14px;color:#56607a}'+
   '.dz canvas{width:100%;height:auto;border-radius:16px;background:#f3efe7}'+
   '.dz label{display:block;font-weight:600;margin:12px 0 6px;font-size:14px}'+
   '.dz input[type=text],.dz input[type=email],.dz input[type=tel],.dz textarea{width:100%;box-sizing:border-box;border:1px solid #d9d4c8;border-radius:10px;padding:10px;font:inherit;background:#fff}'+
@@ -47,7 +47,7 @@
     // design
     var area=bw*.8*(S.size/100), cy=by+bh*(.22+.56*(S.y/100));
     if(S.img){var a=artCanvas(S.img),k=Math.min(area/a.width,area/a.height),w=a.width*k,h=a.height*k;g.drawImage(a,bx+(bw-w)/2,cy-h/2-(S.text?bh*.05:0),w,h);}
-    if(S.text){var fs=bw*.09*(S.size/60);g.font='700 '+fs+'px "Frank Ruhl Libre","David Libre",Georgia,serif';g.textAlign='center';g.textBaseline='middle';
+    if(S.text){var fs=bw*.17*(S.size/60);g.font='700 '+fs+'px "Frank Ruhl Libre","David Libre",Georgia,serif';g.textAlign='center';g.textBaseline='middle';
       var ty=S.img?Math.min(by+bh*.9,cy+area*.45):cy;var tw=g.measureText(S.text).width;
       g.fillStyle=S.fin==='Full color'?'#f2d27a':metal(g,W/2-tw/2,ty-fs/2,tw,fs,finishes[S.fin]);g.fillText(S.text,W/2,ty,bw*.86);}
     g.restore();
