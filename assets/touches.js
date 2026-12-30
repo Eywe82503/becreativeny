@@ -6,8 +6,8 @@
   '.spark circle{fill:#f4b63f;opacity:0;animation:beFade .4s 1.7s forwards}'+
   '@keyframes beDraw{to{stroke-dashoffset:0}}@keyframes beFade{to{opacity:1}}'+
   '.bebox{display:block;width:110px;height:110px;margin:0 auto 6px}'+
-  '.bebox{overflow:visible}.bebox .lid{transform-box:view-box;transform-origin:18px 50px;transition:transform .7s cubic-bezier(.3,1.4,.5,1)}'+
-  '.bebox.open .lid{transform:rotate(-22deg)}'+
+  '.bebox{overflow:visible}.bebox .lid{transform-box:fill-box;transform-origin:0% 100%;transition:transform .7s cubic-bezier(.3,1.4,.5,1)}'+
+  '.bebox.open .lid{transform:translateY(-4px) rotate(-18deg)}'+
   '.bebox .st{opacity:0;transform-box:fill-box;transform-origin:center;transform:translateY(14px) scale(.4);transition:opacity .5s,transform .8s cubic-bezier(.2,.9,.3,1.2)}'+
   '.bebox.open .st{opacity:1;transform:none}'+
   '.bebox.open .st.s2{transition-delay:.15s}.bebox.open .st.s3{transition-delay:.3s}'+
