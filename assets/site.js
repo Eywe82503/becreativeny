@@ -6,13 +6,13 @@ function fig(it){
   var all=[{s:it.main}].concat(it.more||[]);
   var items=all.map(function(m){var o={};for(var k in m)o[k]=u(m[k]);return o;});
   if(LINK){var hr=base+'item.html?n='+encodeURIComponent(it.num);
-    return '<figure class="lk"><a href="'+esc(hr)+'" class="frame icon"><img src="'+esc(u(it.main))+'" alt="'+esc(it.alt)+'" loading="lazy"></a><figcaption><b class="num">#'+esc(it.num)+'</b> '+esc(it.caption)+'<a class="see" href="'+esc(hr)+'">See details &rarr;</a></figcaption></figure>';}
+    return '<figure class="lk"><a href="'+esc(hr)+'" class="frame icon"><img src="'+esc(u(it.main))+'" alt="'+esc(it.alt)+'" loading="lazy"></a><figcaption><b class="num">#'+esc(it.num)+'</b> '+(it.name?'<strong class="pname">'+esc(it.name)+'</strong>':'')+esc(it.caption)+'<a class="see" href="'+esc(hr)+'">See details &rarr;</a></figcaption></figure>';}
   var h='<figure><div class="frame icon"><img src="'+esc(u(it.main))+'" alt="'+esc(it.alt)+'" loading="lazy">';
   if(all.length>1)h+='<button type="button" class="more-btn" data-more="'+esc(JSON.stringify(items))+'">See more ('+all.length+')</button>';
   h+='</div>';
   var sz=it.sizes||[];
   if(sz.length){h+='<div class="sizes">'+sz.map(function(s,i){return '<button type="button"'+(i?'':' class="on"')+' data-img="'+esc(u(s.img))+'" data-note="'+esc(s.note)+'">'+esc(s.label)+'</button>';}).join('')+'</div>';}
-  h+='<figcaption><b class="num">#'+esc(it.num)+'</b> '+esc(it.caption)+(sz.length?' Showing: <span class="size-note">'+esc(sz[0].note)+'</span>':'')+'</figcaption></figure>';
+  h+='<figcaption><b class="num">#'+esc(it.num)+'</b> '+(it.name?'<strong class="pname">'+esc(it.name)+'</strong>':'')+esc(it.caption)+(sz.length?' Showing: <span class="size-note">'+esc(sz[0].note)+'</span>':'')+'</figcaption></figure>';
   return h;}
 function wire(root){
   root.querySelectorAll('.sizes').forEach(function(g){var f=g.closest('figure'),img=f.querySelector('.frame img'),note=f.querySelector('.size-note');
@@ -49,13 +49,13 @@ fetch(base+'data/products.json',{cache:'no-cache'}).then(function(r){return r.js
   if(de){var n=q.get('n'),it=d.items.filter(function(x){return x.num===n;})[0];
     if(!it){de.innerHTML='<p>We couldn\'t find that piece. <a href="'+base+'products.html">See all products</a></p>';return;}
     var cat=d.categories.filter(function(x){return x.slug===it.cat;})[0]||{name:'Products',slug:''};
-    document.title='#'+it.num+' '+it.caption+' | BE Creative';
+    document.title=(it.name||it.caption)+' #'+it.num+' | BE Creative';
     var views=[{s:it.main}].concat(it.more||[]);
     var thumb=function(m,i){var src=m.v?(m.p||m.f):m.s;return '<button type="button" class="th'+(i?'':' on')+'" data-i="'+i+'"><img src="'+esc(u(src))+'" alt="">'+(m.v?'<span class="play">&#9654;</span>':'')+'</button>';};
     var sz=it.sizes||[];
     de.innerHTML='<p class="crumb"><a href="'+base+'products.html">Products</a> &rsaquo; <a href="'+base+'products.html?c='+esc(cat.slug)+'">'+esc(cat.name)+'</a></p>'+
       '<div class="detail"><div><div class="frame icon big" id="dmain"></div>'+(views.length>1?'<div class="thumbs">'+views.map(thumb).join('')+'</div>':'')+'</div>'+
-      '<div class="info"><p class="num">#'+esc(it.num)+'</p><h2>'+esc(it.caption)+'</h2>'+
+      '<div class="info"><p class="num">#'+esc(it.num)+'</p><h2>'+esc(it.name||it.caption)+'</h2>'+(it.name?'<p class="pdesc">'+esc(it.caption)+'</p>':'')+
       (sz.length?'<p class="lbl">Sizes</p><div class="sizes">'+sz.map(function(s,i){return '<button type="button"'+(i?'':' class="on"')+' data-img="'+esc(u(s.img))+'" data-note="'+esc(s.note)+'">'+esc(s.label)+'</button>';}).join('')+'</div><p class="size-note">'+esc(sz[0].note)+'</p>':'')+
       '<p>Made to order with your logo, name or message, in any quantity. We send a mockup before anything is made.</p>'+
       '<a class="btn-q" href="'+base+'start.html?item='+encodeURIComponent(it.num)+'">Request a quote for #'+esc(it.num)+'</a>'+

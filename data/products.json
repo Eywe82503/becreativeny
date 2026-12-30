@@ -63,7 +63,8 @@
      "s": "images/m2-101-1.jpg"
     }
    ],
-   "sizes": []
+   "sizes": [],
+   "name": "Printed Tzedakah Bag"
   },
   {
    "num": "102",
@@ -79,7 +80,8 @@
      "s": "images/m2-102-1.jpg"
     }
    ],
-   "sizes": []
+   "sizes": [],
+   "name": "Leather Tzedakah Bag"
   },
   {
    "num": "103",
@@ -92,12 +94,13 @@
      "s": "images/m2-103-1.jpg"
     }
    ],
-   "sizes": []
+   "sizes": [],
+   "name": "Velvet Tzedakah Bag"
   },
   {
    "num": "104",
    "cat": "tzedakah-bags",
-   "caption": "Printed tzedakah bag in 3 x 3 or 9 x 9 inches.",
+   "caption": "Printed tzedakah bag in 3 x 3 or 9 x 9 inches",
    "alt": "Brown zippered tzedakah bags printed in gold with the Ezra V'Yeutz logo, in a large and a small size",
    "main": "images/m2-104.jpg",
    "more": [
@@ -119,7 +122,8 @@
      "img": "images/m2-104-1.jpg",
      "note": "3 x 3 inches"
     }
-   ]
+   ],
+   "name": "Printed Tzedakah Bag, Two Sizes"
   },
   {
    "num": "201",
@@ -132,7 +136,8 @@
      "s": "images/m2-201-1.jpg"
     }
    ],
-   "sizes": []
+   "sizes": [],
+   "name": "Velvet Mini Tefillin Bag"
   },
   {
    "num": "202",
@@ -141,7 +146,8 @@
    "alt": "Black leather tefillin bag with a gold embroidered crown, a name and side stripes",
    "main": "images/m2-202.jpg",
    "more": [],
-   "sizes": []
+   "sizes": [],
+   "name": "Leather Mini Tefillin Bag"
   },
   {
    "num": "203",
@@ -154,7 +160,8 @@
      "s": "images/m2-203-1.jpg"
     }
    ],
-   "sizes": []
+   "sizes": [],
+   "name": "Striped Velvet Mini Tefillin Bag"
   },
   {
    "num": "301",
@@ -167,7 +174,8 @@
      "s": "images/m2-301-1.jpg"
     }
    ],
-   "sizes": []
+   "sizes": [],
+   "name": "Bar Mitzvah Bencher Card"
   },
   {
    "num": "701",
@@ -180,7 +188,8 @@
      "s": "images/m2-704-1.jpg"
     }
    ],
-   "sizes": []
+   "sizes": [],
+   "name": "Marble-Look Havdalah Set"
   },
   {
    "num": "702",
@@ -189,7 +198,8 @@
    "alt": "Clear acrylic challah board with gold feet, a gold border and a printed seal",
    "main": "images/bx-702b.jpg",
    "more": [],
-   "sizes": []
+   "sizes": [],
+   "name": "Acrylic Challah Board"
   },
   {
    "num": "703",
@@ -202,7 +212,8 @@
      "s": "images/m2-703-1.jpg"
     }
    ],
-   "sizes": []
+   "sizes": [],
+   "name": "Acrylic Asher Yatzar Plaque"
   },
   {
    "num": "601",
@@ -221,7 +232,8 @@
      "s": "images/m2-601-3.jpg"
     }
    ],
-   "sizes": []
+   "sizes": [],
+   "name": "Printed Mailer Box"
   },
   {
    "num": "602",
@@ -230,7 +242,8 @@
    "alt": "Printed retail box for a TalkOnly Wireless home phone base, with the product pictured on the front",
    "main": "images/m2-602.jpg",
    "more": [],
-   "sizes": []
+   "sizes": [],
+   "name": "Printed Retail Box"
   },
   {
    "num": "401",
@@ -243,7 +256,8 @@
      "s": "images/m2-402-1.jpg"
     }
    ],
-   "sizes": []
+   "sizes": [],
+   "name": "Large Printed Tote Bag"
   },
   {
    "num": "402",
@@ -256,7 +270,8 @@
      "s": "images/m2-401n-1.jpg"
     }
    ],
-   "sizes": []
+   "sizes": [],
+   "name": "Small Printed Tote Bag"
   },
   {
    "num": "501",
@@ -272,7 +287,8 @@
      "s": "images/m2-501-2.jpg"
     }
    ],
-   "sizes": []
+   "sizes": [],
+   "name": "Long Garment Bag"
   },
   {
    "num": "502",
@@ -288,7 +304,8 @@
      "s": "images/m2-502-2.jpg"
     }
    ],
-   "sizes": []
+   "sizes": [],
+   "name": "Short Garment Bag"
   },
   {
    "num": "503",
@@ -304,7 +321,8 @@
      "s": "images/m2-503-2.jpg"
     }
    ],
-   "sizes": []
+   "sizes": [],
+   "name": "Long Garment Bag with Trim"
   },
   {
    "num": "801",
@@ -323,7 +341,8 @@
      "s": "images/m2-801-3.jpg"
     }
    ],
-   "sizes": []
+   "sizes": [],
+   "name": "Swivel USB Drive"
   },
   {
    "num": "802",
@@ -336,7 +355,8 @@
      "s": "images/m2-802-1.jpg"
     }
    ],
-   "sizes": []
+   "sizes": [],
+   "name": "Card USB Drive"
   },
   {
    "num": "901",
@@ -349,7 +369,8 @@
      "s": "images/m2-901-1.jpg"
     }
    ],
-   "sizes": []
+   "sizes": [],
+   "name": "Leather Desk Organizer"
   },
   {
    "num": "902",
@@ -362,7 +383,8 @@
      "s": "images/bx-902.jpg"
     }
    ],
-   "sizes": []
+   "sizes": [],
+   "name": "Blue LED Message Fan"
   },
   {
    "num": "903",
@@ -378,7 +400,8 @@
      "s": "images/bx-903b.jpg"
     }
    ],
-   "sizes": []
+   "sizes": [],
+   "name": "White LED Message Fan"
   },
   {
    "num": "1001",
@@ -394,7 +417,8 @@
      "s": "images/m2-904-1.jpg"
     }
    ],
-   "sizes": []
+   "sizes": [],
+   "name": "Woven Placemats"
   }
  ]
 }
