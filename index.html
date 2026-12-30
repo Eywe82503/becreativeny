@@ -290,6 +290,9 @@ animation:beTwinkle 4s ease-in-out infinite}
 @keyframes beFloat{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-16px) rotate(120deg)}}
 .ideas,.whosec{position:relative}
 @media (prefers-reduced-motion:reduce){.confetti i,.idgrid .idea.in .ic{animation:none}}
+
+.beplane{position:absolute;left:0;top:0;pointer-events:none;z-index:1;overflow:visible}
+.banner>div{position:relative;z-index:2}
 </style>
 </head>
 <body>
@@ -352,6 +355,7 @@ animation:beTwinkle 4s ease-in-out infinite}
 </div></footer>
 <script src="assets/config.js"></script>
 
+<script src="assets/plane.js" defer></script>
 <script src="assets/banner.js"></script>
 <script src="assets/signup.js"></script>
 <script>document.querySelectorAll(".nm .dd>button").forEach(function(b){b.addEventListener("click",function(e){e.stopPropagation();var d=b.parentNode,o=d.classList.toggle("open");b.setAttribute("aria-expanded",o);});});document.addEventListener("click",function(){document.querySelectorAll(".nm .dd.open").forEach(function(d){d.classList.remove("open");});});</script>
