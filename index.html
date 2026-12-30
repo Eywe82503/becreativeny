@@ -128,7 +128,7 @@ nav.topbar .call:hover{background:#e5603f}
 .catmenu{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 22px;padding:6px max(5vw,16px) 12px}
 .catmenu a{color:var(--ink);text-decoration:none;font:500 14px Poppins,sans-serif;padding:4px 0;border-bottom:2px solid transparent}
 .catmenu a:hover,.catmenu a.on{border-bottom-color:var(--coral);color:var(--teal)}
-.banner{position:relative;min-height:clamp(240px,28vw,360px);display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;background:#1e2a4a url(images/banner-loop.jpg) 0 50%/auto 100% repeat-x;padding:40px 20px}
+.banner{position:relative;min-height:clamp(240px,28vw,360px);display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;background:#1e2a4a url(images/banner-row.jpg) 0 50%/auto 100% repeat-x;padding:40px 20px}
 .banner{--tw:300vh;animation:beSlide 70s linear infinite}
 @keyframes beSlide{from{background-position-x:0}to{background-position-x:calc(-1*var(--tw))}}
 @media (prefers-reduced-motion:reduce){.banner{animation:none}}
@@ -356,7 +356,7 @@ animation:beTwinkle 4s ease-in-out infinite}
 <script src="assets/config.js"></script>
 
 <script src="assets/plane.js?v=2" defer></script>
-<script src="assets/banner.js"></script>
+<script src="assets/banner.js?v=2"></script>
 <script src="assets/signup.js"></script>
 <script>document.querySelectorAll(".nm .dd>button").forEach(function(b){b.addEventListener("click",function(e){e.stopPropagation();var d=b.parentNode,o=d.classList.toggle("open");b.setAttribute("aria-expanded",o);});});document.addEventListener("click",function(){document.querySelectorAll(".nm .dd.open").forEach(function(d){d.classList.remove("open");});});</script>
 <script src="assets/brush.js"></script>
