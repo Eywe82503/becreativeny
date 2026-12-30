@@ -42,7 +42,7 @@ fetch(base+'data/products.json',{cache:'no-cache'}).then(function(r){return r.js
   var q=new URLSearchParams(location.search);
   var cl=document.getElementById('cat-list');
   if(cl){var c=q.get('c'),cs=d.categories.filter(function(x){return (!c||x.slug===c)&&d.items.some(function(it){return it.cat===x.slug;});});
-    if(c&&cs.length){document.getElementById('pg-title').textContent=cs[0].name;document.getElementById('pg-blurb').textContent=cs[0].blurb+' Tap a piece to see all its pictures and ask for a quote.';document.title=cs[0].name+' | BE Creative';}
+    if(c&&cs.length){document.getElementById('pg-title').textContent=cs[0].name;document.getElementById('pg-blurb').textContent=String(cs[0].blurb||'').replace(/<[^>]+>/g,'')+' Tap a piece to see all its pictures and ask for a quote.';document.title=cs[0].name+' | BE Creative';}
     cl.innerHTML=cs.map(function(x){var its=d.items.filter(function(it){return it.cat===x.slug;});
       return '<div class="group">'+(c?'':'<h3><a href="'+base+'products.html?c='+esc(x.slug)+'" style="color:inherit;text-decoration:none">'+esc(x.name)+'</a></h3>')+'<div class="photos">'+its.map(fig).join('')+'</div></div>';}).join('')||'<p>Nothing here yet.</p>';}
   var de=document.getElementById('item-detail');
