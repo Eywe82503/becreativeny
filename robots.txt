@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /thanks.html
+Disallow: /preview.html
+Disallow: /banner-preview.html
+
+Sitemap: https://becreativeny.com/sitemap.xml
