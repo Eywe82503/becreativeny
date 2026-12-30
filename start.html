@@ -190,6 +190,9 @@ a.back{color:var(--teal)}
 .contact .brush.go path+path{animation-delay:.35s;opacity:.7}
 .contact .brush.still path{animation:none;stroke-dashoffset:0;opacity:1}
 @keyframes bePaint{to{stroke-dashoffset:0}}
+
+.rq input[type=file]{padding:14px;border:2px dashed #20b8b4;border-radius:12px;background:#f3fbfa;cursor:pointer;font:15px Inter,sans-serif}
+.rq input[type=file]::file-selector-button{margin-right:12px;border:0;border-radius:999px;padding:9px 16px;background:#13918d;color:#fff;font:600 14px Poppins,sans-serif;cursor:pointer}
 </style>
 </head>
 <body>
@@ -248,5 +251,6 @@ a.back{color:var(--teal)}
 <script>document.querySelectorAll(".nm .dd>button").forEach(function(b){b.addEventListener("click",function(e){e.stopPropagation();var d=b.parentNode,o=d.classList.toggle("open");b.setAttribute("aria-expanded",o);});});document.addEventListener("click",function(){document.querySelectorAll(".nm .dd.open").forEach(function(d){d.classList.remove("open");});});</script>
 <script src="assets/brush.js"></script>
 <script>(function(){var n=new URLSearchParams(location.search).get("item"),i=document.querySelector('input[name="Item number"]');if(n&&i&&/^[0-9A-Za-z-]{1,10}$/.test(n))i.value="#"+n;})();</script>
+<script src="assets/touches.js"></script>
 </body>
 </html>
