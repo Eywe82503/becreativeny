@@ -9,19 +9,25 @@
       '<label class="tfile">Choose your logo<input type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml"></label>'+
       '<label>Size<input type="range" class="ts" min="8" max="90" value="34"></label>'+
       '<label>Turn<input type="range" class="tr" min="-45" max="45" value="0"></label>'+
-      '<label class="tck"><input type="checkbox" class="tb"> Print look (blends into the material)</label>'+
+      '<label class="tck"><input type="checkbox" class="tc" checked> Cover the sample logo under yours</label>'+'<label class="tck"><input type="checkbox" class="tb"> Print look (blends into the material)</label>'+
       '<button type="button" class="tsend" disabled>Send this design with my quote</button>'+
       '<p class="tmsg" role="status"></p></div></div><p class="tnote">This is a quick preview. We send you a real mockup before anything is made.</p>';
     de.appendChild(sec);
     var cv=sec.querySelector('canvas'),cx=cv.getContext('2d'),W=cv.width,H=cv.height;
     var base=new Image(),logo=null,pos={x:W/2,y:H/2};
     var src=(it.main||'').replace(/^\//,''); base.src=(location.pathname.indexOf('/products/')>-1?'../':'')+src;
-    var s=sec.querySelector('.ts'),r=sec.querySelector('.tr'),bl=sec.querySelector('.tb'),send=sec.querySelector('.tsend'),msg=sec.querySelector('.tmsg');
+    var s=sec.querySelector('.ts'),r=sec.querySelector('.tr'),bl=sec.querySelector('.tb'),cov=sec.querySelector('.tc'),send=sec.querySelector('.tsend'),msg=sec.querySelector('.tmsg');
+    function edge(pw,ph){try{var x0=Math.max(0,Math.round(pos.x-pw/2-4)),y0=Math.max(0,Math.round(pos.y-ph/2-4)),x1=Math.min(W-1,Math.round(pos.x+pw/2+4)),y1=Math.min(H-1,Math.round(pos.y+ph/2+4));
+      var d=bx.getImageData(0,0,W,H).data,t=[0,0,0],n=0,add=function(x,y){var i=(y*W+x)*4;t[0]+=d[i];t[1]+=d[i+1];t[2]+=d[i+2];n++;};
+      for(var x=x0;x<=x1;x+=3){add(x,y0);add(x,y1);}for(var y=y0;y<=y1;y+=3){add(x0,y);add(x1,y);}
+      return n?'rgb('+(t[0]/n|0)+','+(t[1]/n|0)+','+(t[2]/n|0)+')':'#fff';}catch(e){return '#fff';}}
+    var bc=document.createElement('canvas');bc.width=W;bc.height=H;var bx=bc.getContext('2d');
     function draw(){
       cx.fillStyle='#fff';cx.fillRect(0,0,W,H);
-      if(base.complete&&base.naturalWidth){var k=Math.min(W/base.naturalWidth,H/base.naturalHeight),bw=base.naturalWidth*k,bh=base.naturalHeight*k;cx.drawImage(base,(W-bw)/2,(H-bh)/2,bw,bh);}
+      if(base.complete&&base.naturalWidth){var k=Math.min(W/base.naturalWidth,H/base.naturalHeight),bw=base.naturalWidth*k,bh=base.naturalHeight*k;cx.drawImage(base,(W-bw)/2,(H-bh)/2,bw,bh);if(!bc.done){bx.fillStyle='#fff';bx.fillRect(0,0,W,H);bx.drawImage(base,(W-bw)/2,(H-bh)/2,bw,bh);bc.done=1;}}
       if(logo){var lw=W*s.value/100,lh=lw*logo.naturalHeight/logo.naturalWidth;
         cx.save();cx.translate(pos.x,pos.y);cx.rotate(r.value*Math.PI/180);
+        if(cov.checked){var pw=lw*1.12+10,ph=lh*1.12+10,c=edge(pw,ph);cx.fillStyle=c;cx.beginPath();if(cx.roundRect)cx.roundRect(-pw/2,-ph/2,pw,ph,8);else cx.rect(-pw/2,-ph/2,pw,ph);cx.fill();}
         cx.globalCompositeOperation=bl.checked?'multiply':'source-over';cx.globalAlpha=bl.checked?.92:1;
         cx.drawImage(logo,-lw/2,-lh/2,lw,lh);cx.restore();}
       else{cx.fillStyle='rgba(19,145,141,.85)';cx.font='600 22px sans-serif';cx.textAlign='center';cx.fillText('Your logo goes here',W/2,H-30);}
@@ -32,7 +38,7 @@
       if(f.size>10485760){msg.textContent='That picture is over 10 MB. Please pick a smaller one.';return;}
       var rd=new FileReader(); rd.onload=function(){var im=new Image();im.onload=function(){logo=im;send.disabled=false;msg.textContent='';draw();};im.onerror=function(){msg.textContent='We could not open that picture. Try a PNG or JPG.';};im.src=rd.result;}; rd.readAsDataURL(f);
     });
-    [s,r,bl].forEach(function(x){x.addEventListener('input',draw);});
+    [s,r,bl,cov].forEach(function(x){x.addEventListener('input',draw);});
     var drag=false;
     function pt(e){var b=cv.getBoundingClientRect();return {x:(e.clientX-b.left)*W/b.width,y:(e.clientY-b.top)*H/b.height};}
     cv.addEventListener('pointerdown',function(e){if(!logo)return;drag=true;cv.setPointerCapture(e.pointerId);pos=pt(e);draw();});
