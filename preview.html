@@ -236,6 +236,22 @@ a.back{color:var(--teal)}
 .banner h1{font-size:clamp(36px,5.4vw,64px)}.banner p{font-size:clamp(18px,1.8vw,22px)}
 .banner .b2 a{font-size:18px;padding:16px 30px}
 .catmenu a,.nm .dd>button{font-size:16px}
+
+/* clean sparkle look */
+.about,.ideas,.whosec,#work{position:relative;overflow:hidden}
+.about::before,.ideas::before,.whosec::before,#work::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.55;
+background:
+url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z' fill='%2320b8b4'/%3E%3C/svg%3E") 6% 18%/22px no-repeat,
+url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z' fill='%23f4b63f'/%3E%3C/svg%3E") 93% 26%/16px no-repeat,
+url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z' fill='%23f47a5a'/%3E%3C/svg%3E") 88% 82%/12px no-repeat,
+url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z' fill='%2320b8b4'/%3E%3C/svg%3E") 12% 86%/12px no-repeat;
+animation:beTwinkle 4s ease-in-out infinite}
+.ideas::before{animation-delay:1.3s}.whosec::before{animation-delay:2.6s}
+@keyframes beTwinkle{0%,100%{opacity:.35}50%{opacity:.8}}
+@media (prefers-reduced-motion:reduce){.about::before,.ideas::before,.whosec::before,#work::before{animation:none}}
+.about>.wrap,.ideas>.wrap,.whosec>.wrap,#work>.wrap{position:relative}
+.about{background:linear-gradient(180deg,#fff 0%,#f6fbfb 100%)}
+.whosec{background:linear-gradient(180deg,#f6fbfb 0%,#fff 100%)}
 </style>
 </head>
 <body>
