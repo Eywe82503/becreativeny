@@ -23,14 +23,14 @@
     svg.innerHTML='<path id="beRoute" d="'+d+'" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2" stroke-dasharray="2 9" stroke-linecap="round" class="route"/>'+stars+PLANE;
     var route=svg.querySelector('#beRoute'),len=route.getTotalLength(),pl=svg.querySelector('.pl'),ts=svg.querySelectorAll('.ts');
     route.style.strokeDasharray='2 9'; 
-    if(reduce){var p=route.getPointAtLength(len*0.86),q=route.getPointAtLength(len*0.88);pl.setAttribute('transform','translate('+p.x+','+p.y+') rotate('+(Math.atan2(q.y-p.y,q.x-p.x)*57.3)+')');return;}
+    if(reduce){var p=route.getPointAtLength(len*0.86),q=route.getPointAtLength(len*0.88);pl.setAttribute('transform','translate('+p.x+','+p.y+') rotate('+(Math.atan2(q.y-p.y,q.x-p.x)*57.3)+') scale(1.6)');return;}
     var DUR=6000,PAUSE=9000,start=null;
     function frame(t){
       if(!start) start=t; var e=(t-start)%(DUR+PAUSE), k=Math.min(1,e/DUR);
       var ease=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2, at=len*ease;
       var p=route.getPointAtLength(at),q=route.getPointAtLength(Math.min(len,at+2));
       var ang=Math.atan2(q.y-p.y,q.x-p.x)*57.3, bob=Math.sin(t/260)*2;
-      pl.setAttribute('transform','translate('+p.x+','+(p.y+bob)+') rotate('+ang+')');
+      pl.setAttribute('transform','translate('+p.x+','+(p.y+bob)+') rotate('+ang+') scale(1.6)');
       route.style.opacity=k<1?.9:Math.max(0,1-(e-DUR)/1200);
       route.style.strokeDashoffset=0; route.setAttribute('stroke-dasharray','2 9');
       route.style.clipPath='none';
