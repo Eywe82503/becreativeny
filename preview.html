@@ -206,6 +206,20 @@ a.back{color:var(--teal)}
 .whosec .who{justify-content:center}
 .about h2,.picks h2,.whosec h2{text-align:center}
 .picks .more{text-align:center}
+
+/* cleaner home */
+.about .exp div{background:none;border:0;padding:0 6px;text-align:center}
+.about .exp{gap:34px;margin-top:10px}
+.about,.ideas,.whosec{padding-block:clamp(56px,8vw,96px)}
+.ideas{background:#fff}
+.idgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 22px;max-width:1000px;margin:0 auto}
+@media(max-width:800px){.idgrid{grid-template-columns:1fr}}
+.idea{display:flex;align-items:center;gap:14px;padding:14px 6px;border-bottom:1px solid #eef0ef;color:var(--ink);text-decoration:none;font-weight:500}
+.idea .ic{flex:0 0 40px;height:40px;border-radius:50%;background:#e6f6f5;color:var(--teal);display:flex;align-items:center;justify-content:center;font-size:18px}
+.idea:hover{color:var(--teal)}
+.js-pop .pop{opacity:0;transform:translateY(18px) scale(.97);transition:opacity .55s ease,transform .55s cubic-bezier(.2,.8,.2,1)}
+.js-pop .pop.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js-pop .pop{opacity:1;transform:none;transition:none}}
 </style>
 </head>
 <body>
@@ -232,6 +246,12 @@ a.back{color:var(--teal)}
     <div><h3>How we work</h3><p>We help with the design, send you a mockup to approve, and make a sample first for larger orders.</p></div>
     <div><h3>Any quantity</h3><p>From a few pieces for a simcha to a large run for a school or organization, picked up locally or shipped.</p></div>
   </div>
+</div></section>
+
+<section class="band ideas" id="ideas"><div class="wrap">
+  <h2>Ideas to Get You Started</h2>
+  <p class="lead">A few things we can make for you. Tap one to see examples.</p>
+  <div class="idgrid"><a class="idea" href="products.html?c=tzedakah-bags"><span class="ic">&#10084;</span><span>Tzedakah bags for your shul&#x27;s appeal</span></a><a class="idea" href="products.html?c=tefillin-bags"><span class="ic">&#10022;</span><span>Embroidered tefillin bags for bar mitzvah boys</span></a><a class="idea" href="products.html?c=bencher-cards"><span class="ic">&#9998;</span><span>Bencher cards with your simcha&#x27;s names and date</span></a><a class="idea" href="products.html?c=acrylic-judaica"><span class="ic">&#10070;</span><span>An Asher Yatzar plaque for your home or shul</span></a><a class="idea" href="products.html?c=bags"><span class="ic">&#9733;</span><span>Tote bags with your store&#x27;s logo</span></a><a class="idea" href="products.html?c=branded-giveaways"><span class="ic">&#10024;</span><span>LED message fans for your next event</span></a><a class="idea" href="products.html?c=usb-drives"><span class="ic">&#9835;</span><span>USB drives for shiurim and recordings</span></a><a class="idea" href="products.html?c=table-settings"><span class="ic">&#10047;</span><span>Colorful placemats for the Shabbos table</span></a><a class="idea" href="products.html?c=custom-boxes"><span class="ic">&#9670;</span><span>Printed boxes that make a gift feel special</span></a><a class="idea" href="products.html?c=garment-bags"><span class="ic">&#9733;</span><span>Garment bags for your clothing store</span></a><a class="idea" href="products.html?c=branded-giveaways"><span class="ic">&#9728;</span><span>Gifts for camp staff and campers</span></a><a class="idea" href="products.html?c=branded-giveaways"><span class="ic">&#10084;</span><span>Thank-you gifts for teachers and donors</span></a></div>
 </div></section>
 
 <section class="band whosec" id="who"><div class="wrap">
@@ -266,5 +286,8 @@ a.back{color:var(--teal)}
 <script src="assets/signup.js"></script>
 <script>document.querySelectorAll(".nm .dd>button").forEach(function(b){b.addEventListener("click",function(e){e.stopPropagation();var d=b.parentNode,o=d.classList.toggle("open");b.setAttribute("aria-expanded",o);});});document.addEventListener("click",function(){document.querySelectorAll(".nm .dd.open").forEach(function(d){d.classList.remove("open");});});</script>
 <script src="assets/brush.js"></script>
+<script>(function(){if(!('IntersectionObserver' in window))return;var els=document.querySelectorAll('.idea,.about .exp>div,.whosec .who a,.about .lead');document.documentElement.classList.add('js-pop');
+els.forEach(function(e,i){e.classList.add('pop');e.style.transitionDelay=((i%6)*70)+'ms';});
+var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}});},{threshold:.15});els.forEach(function(e){io.observe(e);});})();</script>
 </body>
 </html>
