@@ -68,6 +68,7 @@ fetch(base+'data/products.json',{cache:'no-cache'}).then(function(r){return r.js
     showV(views[0]);
     de.querySelectorAll('.th').forEach(function(b){b.addEventListener('click',function(){de.querySelectorAll('.th').forEach(function(x){x.classList.remove('on');});b.classList.add('on');showV(views[+b.dataset.i]);});});
     de.querySelectorAll('.sizes button').forEach(function(b){b.addEventListener('click',function(){de.querySelectorAll('.sizes button').forEach(function(x){x.classList.remove('on');});b.classList.add('on');mainEl.innerHTML='<img src="'+esc(b.dataset.img)+'" alt="">';de.querySelector('.size-note').textContent=b.dataset.note;});});
+    window.BE_ITEM=it;window.dispatchEvent(new CustomEvent('be:item',{detail:it}));
   }
 }).catch(function(){});
 })();

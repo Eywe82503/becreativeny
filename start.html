@@ -243,7 +243,8 @@ animation:beTwinkle 4s ease-in-out infinite}
     <label>Needed by<input type="text" name="Needed by" placeholder="Date or event"></label>
     <label class="full">Your logo, design or picture (optional)<input type="file" accept="image/*,.pdf,.ai,.eps,.svg,.zip"><small style="font-weight:400;color:#6a7390">Up to 10 MB.</small></label>
     <label class="full">What do you need?<textarea name="Request" rows="5" required></textarea></label>
-    <button class="btn main" type="submit">Send my request</button>
+    <div id="design-box" hidden style="border:2px dashed #9edbd5;border-radius:16px;padding:14px;background:#f3fbfa"><strong>Your design preview</strong><img id="design-img" alt="Your logo on the product" style="display:block;max-width:240px;width:100%;margin:10px 0;border-radius:10px"><span>It will be sent with this request.</span> <button type="button" id="design-x" style="margin-left:6px">Remove it</button></div>
+<button class="btn main" type="submit">Send my request</button>
   </form>
 </div></section>
 
@@ -263,12 +264,16 @@ animation:beTwinkle 4s ease-in-out infinite}
   <span>BE Creative · Custom products and creations</span><span>becreativeny.com</span>
 </div></footer>
 <script src="assets/config.js"></script>
-<script src="assets/quote.js"></script>
+<script src="assets/quote.js?v=3"></script>
 
 <script>(function(){var v=new URLSearchParams(location.search).get("for"),s=document.querySelector('select[name="Ordering for"]');if(v&&s){[].forEach.call(s.options,function(o){if(o.text===v)s.value=o.value||o.text;});}})();</script>
 <script>document.querySelectorAll(".nm .dd>button").forEach(function(b){b.addEventListener("click",function(e){e.stopPropagation();var d=b.parentNode,o=d.classList.toggle("open");b.setAttribute("aria-expanded",o);});});document.addEventListener("click",function(){document.querySelectorAll(".nm .dd.open").forEach(function(d){d.classList.remove("open");});});</script>
 <script src="assets/brush.js"></script>
 <script>(function(){var n=new URLSearchParams(location.search).get("item"),i=document.querySelector('input[name="Item number"]');if(n&&i&&/^[0-9A-Za-z-]{1,10}$/.test(n))i.value="#"+n;})();</script>
 <script src="assets/touches.js"></script>
+<script>(function(){var q=new URLSearchParams(location.search);if(!q.get('design'))return;try{var d=JSON.parse(sessionStorage.getItem('beDesign')||'null');}catch(e){return;}
+if(!d||!/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(d.img||''))return;var b=document.getElementById('design-box');if(!b)return;
+document.getElementById('design-img').src=d.img;b.hidden=false;window.BE_DESIGN=d.img;
+document.getElementById('design-x').onclick=function(){b.hidden=true;window.BE_DESIGN=null;sessionStorage.removeItem('beDesign');};})();</script>
 </body>
 </html>
