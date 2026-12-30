@@ -28,7 +28,11 @@
     function tools(){if(!bt)bt=import(new URL('assets/bgtools.mjs',document.baseURI).href);return bt;}
     function prep(){if(!orig)return Promise.resolve();var my=++job;
       var c=document.createElement('canvas');c.width=orig.width;c.height=orig.height;c.getContext('2d').drawImage(orig,0,0);
-      var fin=function(cc){if(my!==job)return;cc.naturalWidth=cc.width;cc.naturalHeight=cc.height;logo=cc;send.disabled=false;draw();};
+      var trim=function(cc){try{var w=cc.width,h=cc.height,d=cc.getContext('2d').getImageData(0,0,w,h).data,x0=w,y0=h,x1=-1,y1=-1;
+        for(var y=0;y<h;y+=2)for(var x=0;x<w;x+=2){if(d[(y*w+x)*4+3]>12){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;}}
+        if(x1<0||(x1-x0>w*.97&&y1-y0>h*.97))return cc;x0=Math.max(0,x0-6);y0=Math.max(0,y0-6);x1=Math.min(w-1,x1+6);y1=Math.min(h-1,y1+6);
+        var t=document.createElement('canvas');t.width=x1-x0+1;t.height=y1-y0+1;t.getContext('2d').drawImage(cc,x0,y0,t.width,t.height,0,0,t.width,t.height);return t;}catch(e){return cc;}};
+      var fin=function(cc){if(my!==job)return;cc=trim(cc);cc.naturalWidth=cc.width;cc.naturalHeight=cc.height;logo=cc;send.disabled=false;draw();};
       if(!rb.checked){fin(c);msg.textContent='';return Promise.resolve();}
       return tools().then(function(T){if(T.hasAlpha(c)){fin(c);msg.textContent='';return;}
         var b=T.plainBackground(c);if(b){fin(T.floodRemove(c,b));msg.textContent='';return;}
