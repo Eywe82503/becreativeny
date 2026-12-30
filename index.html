@@ -265,6 +265,8 @@ animation:beTwinkle 4s ease-in-out infinite}
 .banner p{color:#fff}
 .signup p{color:#26304d}
 .contact p{font-size:18px}
+
+@media(max-width:560px){.catmenu.nm{gap:2px}.catmenu.nm>a,.catmenu.nm .dd>button{font-size:15px;padding:8px 7px;white-space:nowrap}}
 </style>
 </head>
 <body>
@@ -335,5 +337,6 @@ animation:beTwinkle 4s ease-in-out infinite}
 els.forEach(function(e,i){e.classList.add('pop');e.style.transitionDelay=((i%4)*220)+'ms';});
 var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}});},{threshold:.15});els.forEach(function(e){io.observe(e);});})();</script>
 <script src="assets/touches.js"></script>
+<script>setTimeout(function(){document.querySelectorAll('.pop').forEach(function(e){e.classList.add('in')})},2500)</script>
 </body>
 </html>
