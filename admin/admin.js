@@ -60,7 +60,7 @@
   }
 
   // ---------- layout ----------
-  var TABS = [["quotes", "Quotes"], ["customers", "Customers"], ["invoices", "Invoices"], ["products", "Products"]];
+  var TABS = [["quotes", "Quotes"], ["customers", "Customers"], ["invoices", "Invoices"], ["products", "Products"], ["signups", "Sign-ups"]];
   function shell(tab, inner) {
     app.innerHTML = '<div class="top"><img src="../assets/logo.png" alt=""><b>BE Creative Admin</b><nav>' +
       TABS.map(function (t) { return '<a href="#/' + t[0] + '"' + (tab === t[0] ? ' class="on"' : "") + ">" + t[1] + "</a>"; }).join("") +
@@ -139,7 +139,7 @@
     var inv = (q.invoices || [])[0];
     shell("quotes", '<div class="row"><h1>Quote Q-' + q.id + '</h1>' + pill(q.status) + '<span class="sp"></span><a href="#/quotes">← All quotes</a></div>' +
       (q.source === "website" ? '<div class="card"><h2 style="margin-top:0">Request from the website</h2><div class="grid">' +
-        [["Name", q.contact_name], ["Phone", q.contact_phone], ["Email", q.contact_email], ["Item number", q.item_number], ["How many", q.quantity], ["Needed by", q.needed_by]].map(function (x) { return "<div><label>" + x[0] + "</label>" + esc(x[1] || "—") + "</div>"; }).join("") +
+        [["Name", q.contact_name], ["Phone", q.contact_phone], ["Email", q.contact_email], ["Item number", q.item_number], ["How many", q.quantity], ["Needed by", q.needed_by], ["Ordering for", q.ordering_for], ["Organization or event", q.org_name], ["Budget", q.budget], ["Can we text them?", q.can_text === "yes" ? "Yes" : q.can_text === "no" ? "No" : ""]].map(function (x) { return "<div><label>" + x[0] + "</label>" + esc(x[1] || "—") + "</div>"; }).join("") +
         '</div><p style="white-space:pre-wrap">' + esc(q.request) + "</p>" + (q.design_image && /^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(q.design_image) ? '<p><strong>Their design</strong></p><img src="' + q.design_image + '" alt="Design the visitor made" style="max-width:320px;width:100%;border-radius:12px">' : "") + (q.customer_id ? "" : '<button class="btn ghost" id="mkc">Save as a new customer</button>') + "</div>" : "") +
       '<div class="card"><div class="grid"><label>Customer<select id="cust">' + (await customerOptions(q.customer_id)) + '</select></label><label>Status<select id="st">' +
       ["new", "sent", "approved", "lost"].map(function (s) { return '<option value="' + s + '"' + (q.status === s ? " selected" : "") + ">" + s[0].toUpperCase() + s.slice(1) + "</option>"; }).join("") +
@@ -342,6 +342,16 @@
     render();
   }
 
+  // ---------- sign-ups (emails from "Be the first to know") ----------
+  async function signupsView() {
+    var rs = await db.list("signups", "select=*&order=id.desc");
+    shell("signups", '<div class="row"><h1>Sign-ups</h1><span class="sp"></span><span class="muted">' + rs.length + ' emails</span></div>' +
+      '<div class="card"><p class="muted" style="margin-top:0">People who asked to hear about new products.</p>' +
+      (rs.length ? '<table><tr><th>Email</th><th>Signed up</th><th></th></tr>' + rs.map(function (r) {
+        return "<tr><td>" + esc(r.email) + "</td><td>" + esc(new Date(r.created_at).toLocaleDateString("en-US")) + '</td><td><button class="btn ghost del" data-id="' + r.id + '">Remove</button></td></tr>';
+      }).join("") + "</table>" : "<p>No sign-ups yet.</p>") + "</div>");
+    document.querySelectorAll(".del").forEach(function (b) { b.onclick = async function () { if (!confirm("Remove this email from the list?")) return; await db.del("signups", "id=eq." + b.dataset.id); route(); }; });
+  }
   // ---------- router ----------
   async function route() {
     if (!S) return loginView();
@@ -352,6 +362,7 @@
       if (h[0] === "customer" && h[1]) return await customerView(h[1]);
       if (h[0] === "invoices") return await invoicesView();
       if (h[0] === "invoice" && h[1]) return await invoiceView(h[1]);
+      if (h[0] === "signups") return await signupsView();
       if (h[0] === "products") return await productsView();
       if (h[0] === "product" && h[1]) return await productView(h[1]);
       return await quotesView();
