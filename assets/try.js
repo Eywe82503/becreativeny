@@ -15,7 +15,7 @@
     de.appendChild(sec);
     var cv=sec.querySelector('canvas'),cx=cv.getContext('2d'),W=cv.width,H=cv.height;
     var base=new Image(),logo=null,pos={x:W/2,y:H/2};
-    var SP={'usb-drives':[355,310,30],'tzedakah-bags':[320,345,48],'tefillin-bags':[320,345,44],'bencher-cards':[420,330,26],'acrylic-judaica':[320,320,46],'custom-boxes':[410,370,22],'bags':[320,375,40],'garment-bags':[320,330,30],'branded-giveaways':[400,395,22],'table-settings':[320,320,34]};
+    var SP={'usb-drives':[360,320,22],'tzedakah-bags':[320,345,48],'tefillin-bags':[320,345,44],'bencher-cards':[420,330,26],'acrylic-judaica':[320,320,46],'custom-boxes':[410,370,22],'bags':[320,375,40],'garment-bags':[320,330,30],'branded-giveaways':[400,395,22],'table-settings':[320,320,34]};
     var sp=SP[it.cat]||[320,320,34]; pos={x:sp[0],y:sp[1]}; base.src='images/try/'+(SP[it.cat]?it.cat:'custom-boxes')+'.svg';
     var s=sec.querySelector('.ts'),r=sec.querySelector('.tr'),bl=sec.querySelector('.tb'),cov=sec.querySelector('.tc'),_z=(sec.querySelector('.ts').value=sp[2]),send=sec.querySelector('.tsend'),msg=sec.querySelector('.tmsg');
     function edge(pw,ph){try{var x0=Math.max(0,Math.round(pos.x-pw/2-4)),y0=Math.max(0,Math.round(pos.y-ph/2-4)),x1=Math.min(W-1,Math.round(pos.x+pw/2+4)),y1=Math.min(H-1,Math.round(pos.y+ph/2+4));
