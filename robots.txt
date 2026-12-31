@@ -4,5 +4,6 @@ Disallow: /admin/
 Disallow: /thanks.html
 Disallow: /preview.html
 Disallow: /banner-preview.html
+Disallow: /home-draft.html
 
 Sitemap: https://becreativeny.com/sitemap.xml
