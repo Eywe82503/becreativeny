@@ -380,7 +380,12 @@
    "main": "images/bx-902.jpg",
    "more": [
     {
-     "s": "images/bx-902.jpg"
+     "v": "images/led-fan-902.mp4",
+     "p": "images/led-fan-902-poster.jpg",
+     "f": "images/led-fan-902-moving.webp"
+    },
+    {
+     "s": "images/led-fan-902-moving.webp"
     }
    ],
    "sizes": [],
@@ -394,10 +399,15 @@
    "main": "images/bx-903a.jpg",
    "more": [
     {
-     "s": "images/bx-903a.jpg"
+     "s": "images/bx-903b.jpg"
     },
     {
-     "s": "images/bx-903b.jpg"
+     "v": "images/led-fan-903.mp4",
+     "p": "images/led-fan-903-poster.jpg",
+     "f": "images/led-fan-903-moving.webp"
+    },
+    {
+     "s": "images/led-fan-903-moving.webp"
     }
    ],
    "sizes": [],
