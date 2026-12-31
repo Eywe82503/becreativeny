@@ -286,6 +286,22 @@ animation:beTwinkle 4s ease-in-out infinite}
 .topbar .brand img{width:48px!important;height:48px!important}
 .topbar .brand .word{font-size:24px!important}
 .topbar .catmenu{order:4!important;width:100%!important;justify-content:center!important}}
+
+/* phone menu: logo and button on one row, menu on the next, nothing overlaps */
+@media (max-width:760px){
+.topbar{row-gap:6px!important;padding:10px 16px 8px!important}
+.topbar .brand{margin-right:0!important;gap:7px!important;min-width:0}
+.topbar .brand img{width:42px!important;height:42px!important}
+.topbar .brand .word{font-size:20px!important;white-space:nowrap}
+.topbar .brand .spark{display:none!important}
+.topbar .call{order:2!important;padding:10px 13px!important;font-size:13px!important;white-space:nowrap}
+.topbar .catmenu{display:flex!important;flex-wrap:nowrap!important;justify-content:space-between!important;gap:0!important;overflow:visible!important}
+.topbar .catmenu>*{flex:0 0 auto!important;width:auto!important;min-width:0!important}
+.topbar .catmenu>a,.topbar .catmenu .dd>button{font-size:15px!important;padding:9px 2px!important;white-space:nowrap}
+.topbar .ddm{margin-top:4px!important;max-width:calc(100vw - 32px);max-height:65vh;overflow-y:auto}
+}
+@media (max-width:379px){.topbar .brand .word{font-size:17px!important}.topbar .brand img{width:36px!important;height:36px!important}.topbar .call{font-size:12px!important;padding:9px 10px!important}}
+@media (max-width:345px){.topbar{padding-left:10px!important;padding-right:10px!important}.topbar .brand{gap:4px!important}.topbar .brand .word{font-size:15px!important}.topbar .brand img{width:30px!important;height:30px!important}.topbar .call{font-size:11.5px!important;padding:9px!important}.topbar .catmenu>a,.topbar .catmenu .dd>button{font-size:14px!important}}
 </style>
 </body>
 </html>
