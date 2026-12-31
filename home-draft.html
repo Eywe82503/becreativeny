@@ -370,7 +370,8 @@ body{background:linear-gradient(180deg,#e9f6f4 0%,#f4f8f3 30%,#fdf5ec 70%,#fdeee
 .steps2 .si{display:inline-block;animation:bob 3.5s ease-in-out infinite}
 
 .vband{height:min(640px,74vh);overflow:hidden;border-radius:26px;background:linear-gradient(165deg,#6fd3c8 0%,#a9e4d2 30%,#ffe08f 62%,#ffab8e 100%);background-size:100% 200%;animation:glowbg 12s ease-in-out infinite alternate;isolation:isolate;box-shadow:0 14px 36px rgba(19,145,141,.28),0 0 0 6px rgba(255,255,255,.55);max-width:460px;justify-self:center;width:100%;-webkit-mask-image:linear-gradient(transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(transparent,#000 7%,#000 93%,transparent)}
-.vtrack img{display:block;width:100%;height:auto;mix-blend-mode:multiply}
+.vtrack img{display:block;width:100%;height:auto}
+.vtrack{mix-blend-mode:multiply}
 @keyframes glowbg{to{background-position:0 100%}}
 .vtrack.run{animation:vscroll 60s linear infinite}
 
@@ -385,9 +386,9 @@ body{background:linear-gradient(180deg,#e9f6f4 0%,#f4f8f3 30%,#fdf5ec 70%,#fdeee
 .topbar .brand{order:1;justify-self:auto;margin-right:auto}
 .topbar .brand img{width:66px;height:66px}
 .topbar .brand .word{font-size:32px}
-.topbar .catmenu{order:2;padding:0;gap:4px 26px;background:transparent}
+.topbar .catmenu{order:5!important;padding:0;gap:4px 26px;background:transparent}
 .topbar .catmenu a,.topbar .catmenu button{font-size:17px}
-.topbar .call{order:3;justify-self:auto}
+.topbar .call{order:9!important;justify-self:auto;margin-left:8px}
 @media (max-width:760px){.topbar{flex-wrap:wrap;gap:8px}.topbar .brand img{width:48px;height:48px}.topbar .brand .word{font-size:24px}.topbar .catmenu{order:4;width:100%;justify-content:center}}
 </style>
 <meta name="robots" content="noindex">
