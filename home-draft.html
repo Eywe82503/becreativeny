@@ -357,18 +357,25 @@ body{background:linear-gradient(180deg,#e9f6f4 0%,#f4f8f3 30%,#fdf5ec 70%,#fdeee
 .hw{z-index:1}
 .shine{background:linear-gradient(90deg,#f47a5a 0%,#f6b942 45%,#f47a5a 60%,#f47a5a 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:shine 4s linear infinite}
 @keyframes shine{from{background-position:120% 0}to{background-position:-100% 0}}
-.tile{animation:popin .6s cubic-bezier(.2,.8,.3,1.3) both, bob 5s ease-in-out infinite}
-.tile:nth-child(1){animation-delay:.05s,0s}.tile:nth-child(2){animation-delay:.12s,.6s}.tile:nth-child(3){animation-delay:.19s,1.2s}
-.tile:nth-child(4){animation-delay:.26s,1.8s}.tile:nth-child(5){animation-delay:.33s,2.4s}.tile:nth-child(6){animation-delay:.4s,3s}
-.tile:nth-child(7){animation-delay:.47s,3.6s}.tile:nth-child(8){animation-delay:.54s,4.2s}.tile:nth-child(9){animation-delay:.61s,4.8s}
+
+
+
 @keyframes popin{from{opacity:0;transform:translateY(18px) scale(.9)}to{opacity:1;transform:none}}
 @keyframes bob{0%,100%{translate:0 0}50%{translate:0 -8px}}
-.tile:hover{transform:translateY(-3px) rotate(-1deg)}
+
 .hl>*{animation:popin .7s ease both}.hl>*:nth-child(2){animation-delay:.12s}.hl>*:nth-child(3){animation-delay:.24s}.hl>*:nth-child(4){animation-delay:.36s}
 .hl .b2 .q{animation:pulse 2.6s ease-in-out infinite}
 @keyframes pulse{0%,100%{box-shadow:0 8px 20px rgba(244,122,90,.3)}50%{box-shadow:0 8px 30px rgba(244,122,90,.55)}}
 .steps2 li{animation:popin .7s ease both}.steps2 li:nth-child(2){animation-delay:.15s}.steps2 li:nth-child(3){animation-delay:.3s}.steps2 li:nth-child(4){animation-delay:.45s}
 .steps2 .si{display:inline-block;animation:bob 3.5s ease-in-out infinite}
+
+.vband{height:min(640px,74vh);overflow:hidden;border-radius:22px;-webkit-mask-image:linear-gradient(transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(transparent,#000 7%,#000 93%,transparent)}
+.vtrack .tiles{padding-bottom:10px}
+.vtrack.run{animation:vscroll 80s linear infinite}
+.vband:hover .vtrack.run{animation-play-state:paused}
+@keyframes vscroll{from{transform:translateY(0)}to{transform:translateY(-50%)}}
+.vband .tile span{font-size:13px;line-height:1.2;display:block;min-height:2.4em}
+@media (max-width:900px){.vband{height:420px}}
 </style>
 <meta name="robots" content="noindex">
 </head>
@@ -387,7 +394,7 @@ body{background:linear-gradient(180deg,#e9f6f4 0%,#f4f8f3 30%,#fdf5ec 70%,#fdeee
     <div class="b2"><a class="q" href="start.html">Start a Custom Project</a><a class="s" href="products.html">See all products</a></div>
     <ul class="checks"><li>Designed by us</li><li>Shipped to your door</li></ul>
   </div>
-  <div class="tiles"><a class="tile" href="products.html?c=tzedakah-bags" data-item="103"><img src="images/ic2-tzedakah-bags.jpg" alt="" loading="eager"><span>Tzedakah Bags</span></a><a class="tile" href="products.html?c=tefillin-bags" data-item="203"><img src="images/ic2-tefillin-bags-c.jpg" alt="" loading="eager"><span>Mini Tefillin Bags</span></a><a class="tile" href="products.html?c=acrylic-judaica" data-item="703"><img src="images/ic2-acrylic-judaica.jpg" alt="" loading="eager"><span>Acrylic Judaica</span></a><a class="tile" href="products.html?c=custom-boxes" data-item="601"><img src="images/ic2-custom-boxes.jpg" alt="" loading="eager"><span>Custom Boxes</span></a><a class="tile" href="products.html?c=bags" data-item="401"><img src="images/ic2-bags-l.jpg" alt="" loading="eager"><span>Bags</span></a><a class="tile" href="products.html?c=garment-bags" data-item="503"><img src="images/ic2-garment-bags.jpg" alt="" loading="eager"><span>Garment Bags</span></a><a class="tile" href="products.html?c=usb-drives" data-item="801"><img src="images/ic2-usb-drives.jpg" alt="" loading="eager"><span>USB Drives</span></a><a class="tile" href="products.html?c=branded-giveaways" data-item="901"><img src="images/ic2-branded-giveaways.jpg" alt="" loading="eager"><span>Promotional Products</span></a><a class="tile" href="products.html?c=bencher-cards" data-item="301"><img src="images/ic2-bencher-cards.jpg" alt="" loading="eager"><span>Bencher Cards</span></a></div>
+  <div class="vband"><div class="vtrack"><div class="tiles"><a class="tile" href="products.html?c=tzedakah-bags" data-item="103"><img src="images/ic2-tzedakah-bags.jpg" alt="" loading="eager"><span>Tzedakah Bags</span></a><a class="tile" href="products.html?c=tefillin-bags" data-item="203"><img src="images/ic2-tefillin-bags-c.jpg" alt="" loading="eager"><span>Mini Tefillin Bags</span></a><a class="tile" href="products.html?c=acrylic-judaica" data-item="703"><img src="images/ic2-acrylic-judaica.jpg" alt="" loading="eager"><span>Acrylic Judaica</span></a><a class="tile" href="products.html?c=custom-boxes" data-item="601"><img src="images/ic2-custom-boxes.jpg" alt="" loading="eager"><span>Custom Boxes</span></a><a class="tile" href="products.html?c=bags" data-item="401"><img src="images/ic2-bags-l.jpg" alt="" loading="eager"><span>Bags</span></a><a class="tile" href="products.html?c=garment-bags" data-item="503"><img src="images/ic2-garment-bags.jpg" alt="" loading="eager"><span>Garment Bags</span></a><a class="tile" href="products.html?c=usb-drives" data-item="801"><img src="images/ic2-usb-drives.jpg" alt="" loading="eager"><span>USB Drives</span></a><a class="tile" href="products.html?c=branded-giveaways" data-item="901"><img src="images/ic2-branded-giveaways.jpg" alt="" loading="eager"><span>Promotional Products</span></a><a class="tile" href="products.html?c=bencher-cards" data-item="301"><img src="images/ic2-bencher-cards.jpg" alt="" loading="eager"><span>Bencher Cards</span></a></div></div></div>
 </div></header>
 
 <section class="band how2" id="how"><div class="wrap">
@@ -438,10 +445,17 @@ var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isInter
 <script src="assets/quotes.js" defer></script>
 <script src="assets/beforeafter.js" defer></script>
 <script>
-// Each tile shows the current main picture of its product, so a new main picture shows here too.
+// One slow moving band of every product, using each product's current main picture.
 fetch('data/products.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
-  var by={};(d.items||[]).forEach(function(i){by[i.num]=i;});
-  document.querySelectorAll('.tile[data-item]').forEach(function(t){var it=by[t.getAttribute('data-item')];if(it&&it.main){t.querySelector('img').src=it.main;}});
+  var items=(d.items||[]).filter(function(i){return i.main;}); if(!items.length)return;
+  var tr=document.querySelector('.vtrack'); if(!tr)return;
+  function grid(){var g=document.createElement('div');g.className='tiles';
+    items.forEach(function(it){var a=document.createElement('a');a.className='tile';a.href='item.html?n='+encodeURIComponent(it.num);
+      var im=document.createElement('img');im.src=it.main;im.alt=it.name||it.caption||'';im.loading='lazy';
+      var sp=document.createElement('span');sp.textContent=it.name||it.caption||'';a.appendChild(im);a.appendChild(sp);g.appendChild(a);});
+    return g;}
+  var g1=grid(),g2=grid();g2.setAttribute('aria-hidden','true');g2.querySelectorAll('a').forEach(function(x){x.tabIndex=-1;});
+  tr.innerHTML='';tr.appendChild(g1);tr.appendChild(g2);tr.classList.add('run');
 }).catch(function(){});
 </script>
 </body>
