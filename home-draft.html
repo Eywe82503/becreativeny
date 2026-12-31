@@ -377,6 +377,18 @@ body{background:linear-gradient(180deg,#e9f6f4 0%,#f4f8f3 30%,#fdf5ec 70%,#fdeee
 @keyframes vscroll{from{transform:translateY(0)}to{transform:translateY(-50%)}}
 .vband .tile span{font-size:13px;line-height:1.2;display:block;min-height:2.4em}
 @media (max-width:900px){.vband{height:420px}}
+
+/* draft header: logo on the left, menu and button on the right */
+.topbar{display:flex;align-items:center;gap:18px;padding:12px max(4vw,16px)}
+.topbar .tb{display:contents}
+.topbar .tel{display:none}
+.topbar .brand{order:1;justify-self:auto;margin-right:auto}
+.topbar .brand img{width:66px;height:66px}
+.topbar .brand .word{font-size:32px}
+.topbar .catmenu{order:2;padding:0;gap:4px 26px;background:transparent}
+.topbar .catmenu a,.topbar .catmenu button{font-size:17px}
+.topbar .call{order:3;justify-self:auto}
+@media (max-width:760px){.topbar{flex-wrap:wrap;gap:8px}.topbar .brand img{width:48px;height:48px}.topbar .brand .word{font-size:24px}.topbar .catmenu{order:4;width:100%;justify-content:center}}
 </style>
 <meta name="robots" content="noindex">
 </head>
