@@ -225,7 +225,16 @@ animation:beTwinkle 4s ease-in-out infinite}
 .whosec{background:linear-gradient(180deg,#f6fbfb 0%,#fff 100%)}
 
 @media(max-width:560px){.catmenu.nm{gap:2px}.catmenu.nm>a,.catmenu.nm .dd>button{font-size:15px;padding:8px 7px;white-space:nowrap}}
-.pname{display:block;font:700 18px Poppins,sans-serif;color:#1d2a44;margin:2px 0 2px}.pdesc{font-size:18px;color:#26304d;margin:-6px 0 14px}</style>
+.pname{display:block;font:700 18px Poppins,sans-serif;color:#1d2a44;margin:2px 0 2px}.pdesc{font-size:18px;color:#26304d;margin:-6px 0 14px}
+/* even product placement: short rows sit in the middle, "See details" lines up along the bottom */
+.photos{display:flex;flex-wrap:wrap;justify-content:center}
+.photos figure{flex:0 0 calc((100% - 36px)/3);box-sizing:border-box;min-width:0}
+.photos figcaption{display:flex;flex-direction:column}
+.photos .see{margin-top:auto;padding-top:6px}
+.work .group h3{text-align:center}
+@media(max-width:900px){.photos figure{flex-basis:calc((100% - 18px)/2)}}
+@media(max-width:560px){.photos figure{flex-basis:100%}}
+</style>
 <link rel="canonical" href="https://becreativeny.com/products.html">
 </head>
 <body>

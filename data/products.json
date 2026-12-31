@@ -57,10 +57,10 @@
    "cat": "tzedakah-bags",
    "caption": "Printed tzedakah bag, 9 x 9 inches",
    "alt": "Beige zippered tzedakah bag printed with a black Keren Hatzole seal",
-   "main": "images/m2-101.jpg",
+   "main": "images/p5-101.jpg",
    "more": [
     {
-     "s": "images/m2-101-1.jpg"
+     "s": "images/p5-101-1.jpg"
     }
    ],
    "sizes": [],
@@ -71,13 +71,13 @@
    "cat": "tzedakah-bags",
    "caption": "Brown tzedakah bag with a gold seal, 6 x 4 inches",
    "alt": "Front of a brown tzedakah bag with a gold Keren Hatzole seal",
-   "main": "images/m2-102n.jpg",
+   "main": "images/p5-102.jpg",
    "more": [
     {
-     "s": "images/m2-102-real.jpg"
+     "s": "images/p5-102-1.jpg"
     },
     {
-     "s": "images/m2-102-1.jpg"
+     "s": "images/p5-102-2.jpg"
     }
    ],
    "sizes": [],
@@ -88,10 +88,10 @@
    "cat": "tzedakah-bags",
    "caption": "Velvet tzedakah bag with an embroidered seal, 9 x 9 inches",
    "alt": "Two black velvet tzedakah bags with a gold embroidered Keren Hatzole seal",
-   "main": "images/m2-103.jpg",
+   "main": "images/p5-103.jpg",
    "more": [
     {
-     "s": "images/m2-103-1.jpg"
+     "s": "images/p5-103-1.jpg"
     }
    ],
    "sizes": [],
@@ -102,24 +102,24 @@
    "cat": "tzedakah-bags",
    "caption": "Printed tzedakah bag in 3 x 3 or 9 x 9 inches",
    "alt": "Brown zippered tzedakah bags printed in gold with the Ezra V'Yeutz logo, in a large and a small size",
-   "main": "images/m2-104.jpg",
+   "main": "images/p5-104.jpg",
    "more": [
     {
-     "s": "images/m2-104-1.jpg"
+     "s": "images/p5-104-1.jpg"
     },
     {
-     "s": "images/m2-104-2.jpg"
+     "s": "images/p5-104-2.jpg"
     }
    ],
    "sizes": [
     {
      "label": "9 x 9 in",
-     "img": "images/m2-104.jpg",
+     "img": "images/p5-104.jpg",
      "note": "9 x 9 inches"
     },
     {
      "label": "3 x 3 in",
-     "img": "images/m2-104-1.jpg",
+     "img": "images/p5-104-1.jpg",
      "note": "3 x 3 inches"
     }
    ],
@@ -130,10 +130,10 @@
    "cat": "tefillin-bags",
    "caption": "Velvet tefillin bag with an embroidered crown, 4 x 4 inches",
    "alt": "Black velvet tefillin bag with an embroidered gold and silver crown and a name",
-   "main": "images/m2-201.jpg",
+   "main": "images/p5-201.jpg",
    "more": [
     {
-     "s": "images/m2-201-1.jpg"
+     "s": "images/p5-201-1.jpg"
     }
    ],
    "sizes": [],
@@ -144,7 +144,7 @@
    "cat": "tefillin-bags",
    "caption": "Leather tefillin bag with an embroidered crown, 3 x 3 inches",
    "alt": "Black leather tefillin bag with a gold embroidered crown, a name and side stripes",
-   "main": "images/m2-202.jpg",
+   "main": "images/p5-202.jpg",
    "more": [],
    "sizes": [],
    "name": "Leather Mini Tefillin Bag"
@@ -154,10 +154,10 @@
    "cat": "tefillin-bags",
    "caption": "Velvet tefillin bag with an embroidered crown and stripes, 3 x 3 inches",
    "alt": "Black velvet zippered tefillin bag with a gold embroidered crown, crossed gold stripes and a name",
-   "main": "images/m2-203b.jpg",
+   "main": "images/p5-203.jpg",
    "more": [
     {
-     "s": "images/m2-203-1.jpg"
+     "s": "images/p5-203-1.jpg"
     }
    ],
    "sizes": [],
@@ -168,10 +168,10 @@
    "cat": "bencher-cards",
    "caption": "Printed bar mitzvah bencher card",
    "alt": "Printed bar mitzvah bencher card with Yiddish and Hebrew text and a tefillin drawing",
-   "main": "images/m2-301.jpg",
+   "main": "images/p5-301.jpg",
    "more": [
     {
-     "s": "images/m2-301-1.jpg"
+     "s": "images/p5-301-1.jpg"
     }
    ],
    "sizes": [],
@@ -182,10 +182,10 @@
    "cat": "acrylic-judaica",
    "caption": "Marble-look acrylic havdalah set with a braided candle",
    "alt": "White marble-look acrylic havdalah base printed with the havdalah text, holding a lit braided candle",
-   "main": "images/m2-704.jpg",
+   "main": "images/p5-701.jpg",
    "more": [
     {
-     "s": "images/m2-704-1.jpg"
+     "s": "images/p5-701-1.jpg"
     }
    ],
    "sizes": [],
@@ -196,8 +196,12 @@
    "cat": "acrylic-judaica",
    "caption": "Clear acrylic challah board with gold feet",
    "alt": "Clear acrylic challah board with gold feet, a gold border and a printed seal",
-   "main": "images/n2-702.jpg",
-   "more": [],
+   "main": "images/p5-702.jpg",
+   "more": [
+    {
+     "s": "images/p5-702-1.jpg"
+    }
+   ],
    "sizes": [],
    "name": "Acrylic Challah Board"
   },
@@ -206,10 +210,10 @@
    "cat": "acrylic-judaica",
    "caption": "Clear acrylic Asher Yatzar plaque with a mirror silver title and frame",
    "alt": "Clear acrylic Asher Yatzar wall plaque with a mirror silver title and frame, mounted with silver standoff screws",
-   "main": "images/m2-703.jpg",
+   "main": "images/p5-703.jpg",
    "more": [
     {
-     "s": "images/m2-703-1.jpg"
+     "s": "images/p5-703-1.jpg"
     }
    ],
    "sizes": [],
@@ -220,16 +224,10 @@
    "cat": "custom-boxes",
    "caption": "Printed mailer box with a fitted foam insert",
    "alt": "Cream striped mailer box printed with a seal and Hebrew title",
-   "main": "images/m2-601.jpg",
+   "main": "images/p5-601.jpg",
    "more": [
     {
-     "s": "images/m2-601-1.jpg"
-    },
-    {
-     "s": "images/m2-601-2b.jpg"
-    },
-    {
-     "s": "images/m2-601-3.jpg"
+     "s": "images/p5-601-1.jpg"
     }
    ],
    "sizes": [],
@@ -240,7 +238,7 @@
    "cat": "custom-boxes",
    "caption": "Printed retail box for a wireless home phone base",
    "alt": "Printed retail box for a TalkOnly Wireless home phone base, with the product pictured on the front",
-   "main": "images/m2-602.jpg",
+   "main": "images/p5-602.jpg",
    "more": [],
    "sizes": [],
    "name": "Printed Retail Box"
@@ -250,10 +248,10 @@
    "cat": "bags",
    "caption": "Large printed tote bag, 15.7 x 13.4 x 3.9 inches, 20 inch handles",
    "alt": "Large black tote bag printed with the Exquisite Fashions logo and a gold band with the store address and phone",
-   "main": "images/n2-401.jpg",
+   "main": "images/p5-401.jpg",
    "more": [
     {
-     "s": "images/n2-401-1.jpg"
+     "s": "images/p5-401-1.jpg"
     }
    ],
    "sizes": [],
@@ -264,10 +262,10 @@
    "cat": "bags",
    "caption": "Small printed tote bag, 10.6 x 13 x 3.9 inches, 19.6 inch handles",
    "alt": "Small black tote bag printed with the Exquisite Fashions logo and a gold band with the store address and phone",
-   "main": "images/n2-402.jpg",
+   "main": "images/p5-402.jpg",
    "more": [
     {
-     "s": "images/n2-402-1.jpg"
+     "s": "images/p5-402-1.jpg"
     }
    ],
    "sizes": [],
@@ -278,13 +276,13 @@
    "cat": "garment-bags",
    "caption": "Long garment bag (front and back), about 59 inches long",
    "alt": "Long black garment bag design with light blue trim and a printed store logo, front and back",
-   "main": "images/n2-501.jpg",
+   "main": "images/p5-501.jpg",
    "more": [
     {
-     "s": "images/n2-501-1.jpg"
+     "s": "images/p5-501-1.jpg"
     },
     {
-     "s": "images/m2-501-2.jpg"
+     "s": "images/p5-501-2.jpg"
     }
    ],
    "sizes": [],
@@ -295,13 +293,13 @@
    "cat": "garment-bags",
    "caption": "Short garment bag (front and back), about 39 x 24 inches",
    "alt": "Short black garment bag design with light blue trim and a printed store logo, front and back",
-   "main": "images/n2-502.jpg",
+   "main": "images/p5-502.jpg",
    "more": [
     {
-     "s": "images/n2-502-1.jpg"
+     "s": "images/p5-502-1.jpg"
     },
     {
-     "s": "images/m2-502-2.jpg"
+     "s": "images/p5-502-2.jpg"
     }
    ],
    "sizes": [],
@@ -312,13 +310,13 @@
    "cat": "garment-bags",
    "caption": "Long garment bag (front and back), about 59 x 26 inches",
    "alt": "Long brown garment bag design with gold trim and a printed store logo, front and back",
-   "main": "images/n2-503.jpg",
+   "main": "images/p5-503.jpg",
    "more": [
     {
-     "s": "images/n2-503-1.jpg"
+     "s": "images/p5-503-1.jpg"
     },
     {
-     "s": "images/m2-503-2.jpg"
+     "s": "images/p5-503-2.jpg"
     }
    ],
    "sizes": [],
@@ -329,16 +327,16 @@
    "cat": "usb-drives",
    "caption": "Custom USB drive, engraved on one side and printed in full color on the other",
    "alt": "Engraved side of a black swivel USB drive with a silver clip",
-   "main": "images/m2-801.jpg",
+   "main": "images/p5-801.jpg",
    "more": [
     {
-     "s": "images/m2-801-1.jpg"
+     "s": "images/p5-801-1.jpg"
     },
     {
-     "s": "images/m2-801-2.jpg"
+     "s": "images/p5-801-2.jpg"
     },
     {
-     "s": "images/m2-801-3.jpg"
+     "s": "images/p5-801-3.jpg"
     }
    ],
    "sizes": [],
@@ -349,10 +347,10 @@
    "cat": "usb-drives",
    "caption": "Credit-card USB drive printed with your logo",
    "alt": "White credit-card-shaped USB drive with a flip-out plug, printed with the תפארתנו logo",
-   "main": "images/m2-802.jpg",
+   "main": "images/p5-802.jpg",
    "more": [
     {
-     "s": "images/m2-802-1.jpg"
+     "s": "images/p5-802-1.jpg"
     }
    ],
    "sizes": [],
@@ -363,10 +361,10 @@
    "cat": "branded-giveaways",
    "caption": "Leather desk organizer printed with your logo",
    "alt": "Navy leather desk organizer with tan compartments, printed with a company logo and contact details",
-   "main": "images/m2-901.jpg",
+   "main": "images/p5-901.jpg",
    "more": [
     {
-     "s": "images/m2-901-1.jpg"
+     "s": "images/p5-901-1.jpg"
     }
    ],
    "sizes": [],
@@ -377,7 +375,7 @@
    "cat": "branded-giveaways",
    "caption": "Blue LED message fan with your logo and a lit message",
    "alt": "Blue handheld LED message fan with an organization logo on the handle and a lit Hebrew message on the spinning blades",
-   "main": "images/bx-902.jpg",
+   "main": "images/p5-902.jpg",
    "more": [
     {
      "v": "images/led-fan-902.mp4",
@@ -396,10 +394,10 @@
    "cat": "branded-giveaways",
    "caption": "White LED message fan with a lit message",
    "alt": "White handheld LED message fan with a lit Hebrew message on the spinning blades",
-   "main": "images/bx-903a.jpg",
+   "main": "images/p5-903.jpg",
    "more": [
     {
-     "s": "images/bx-903b.jpg"
+     "s": "images/p5-903-1.jpg"
     },
     {
      "v": "images/led-fan-903.mp4",
@@ -418,13 +416,13 @@
    "cat": "table-settings",
    "caption": "Round woven paper placemats in many colors",
    "alt": "Round woven paper placemats fanned out in many colors, with a white plate and a gold fork and knife",
-   "main": "images/m2-904m.jpg",
+   "main": "images/p5-1001.jpg",
    "more": [
     {
-     "s": "images/m2-904.jpg"
+     "s": "images/p5-1001-1.jpg"
     },
     {
-     "s": "images/m2-904-1.jpg"
+     "s": "images/p5-1001-2.jpg"
     }
    ],
    "sizes": [],
