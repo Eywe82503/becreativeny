@@ -379,17 +379,6 @@ body{background:linear-gradient(180deg,#e9f6f4 0%,#f4f8f3 30%,#fdf5ec 70%,#fdeee
 .vband .tile span{font-size:13px;line-height:1.2;display:block;min-height:2.4em}
 @media (max-width:900px){.vband{height:420px}}
 
-/* draft header: logo on the left, menu and button on the right */
-.topbar{display:flex;align-items:center;gap:18px;padding:12px max(4vw,16px)}
-.topbar .tb{display:contents}
-.topbar .tel{display:none}
-.topbar .brand{order:1;justify-self:auto;margin-right:auto}
-.topbar .brand img{width:66px;height:66px}
-.topbar .brand .word{font-size:32px}
-.topbar .catmenu{order:5!important;padding:0;gap:4px 26px;background:transparent}
-.topbar .catmenu a,.topbar .catmenu button{font-size:17px}
-.topbar .call{order:9!important;justify-self:auto;margin-left:8px}
-@media (max-width:760px){.topbar{flex-wrap:wrap;gap:8px}.topbar .brand img{width:48px;height:48px}.topbar .brand .word{font-size:24px}.topbar .catmenu{order:4;width:100%;justify-content:center}}
 </style>
 <meta name="robots" content="noindex">
 </head>
@@ -458,5 +447,22 @@ var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isInter
 <script>setTimeout(function(){document.querySelectorAll('.pop').forEach(function(e){e.classList.add('in')})},2500)</script>
 <script src="assets/quotes.js" defer></script>
 <script src="assets/beforeafter.js" defer></script>
+<style>
+/* draft header */
+.topbar{display:flex!important;align-items:center!important;gap:18px!important;padding:12px max(4vw,16px)!important}
+.topbar .tb{display:contents!important}
+.topbar .tel{display:none!important}
+.topbar .brand{order:1!important;justify-self:auto!important;margin-right:28px!important}
+.topbar .brand img{width:66px!important;height:66px!important}
+.topbar .brand .word{font-size:32px!important}
+.topbar .catmenu{order:5!important;padding:0!important;gap:4px 30px!important;background:transparent!important;justify-content:flex-start!important;border:0!important}
+.topbar .catmenu a,.topbar .catmenu button{font-size:17px!important}
+.topbar .call{order:9!important;justify-self:auto!important;margin-left:auto!important}
+@media (max-width:760px){.topbar{flex-wrap:wrap!important;gap:8px!important}
+.topbar .brand img{width:48px!important;height:48px!important}
+.topbar .brand .word{font-size:24px!important}
+.topbar .catmenu{order:4!important;width:100%!important;justify-content:center!important}}
+.vband{background:linear-gradient(165deg,#a8e8df 0%,#d3f1e6 30%,#ffefc2 62%,#ffd2c2 100%)!important;background-size:100% 200%!important}
+</style>
 </body>
 </html>
