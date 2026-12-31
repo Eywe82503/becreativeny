@@ -378,12 +378,12 @@
    "main": "images/p5-902.jpg",
    "more": [
     {
-     "v": "images/led-fan-902.mp4",
-     "p": "images/led-fan-902-poster.jpg",
-     "f": "images/led-fan-902-moving.webp"
+     "v": "images/led-fan-902b.mp4",
+     "p": "images/led-fan-902b-poster.jpg",
+     "f": "images/led-fan-902b-moving.webp"
     },
     {
-     "s": "images/led-fan-902-moving.webp"
+     "s": "images/led-fan-902b-moving.webp"
     }
    ],
    "sizes": [],
@@ -400,12 +400,12 @@
      "s": "images/p5-903-1.jpg"
     },
     {
-     "v": "images/led-fan-903.mp4",
-     "p": "images/led-fan-903-poster.jpg",
-     "f": "images/led-fan-903-moving.webp"
+     "v": "images/led-fan-903b.mp4",
+     "p": "images/led-fan-903b-poster.jpg",
+     "f": "images/led-fan-903b-moving.webp"
     },
     {
-     "s": "images/led-fan-903-moving.webp"
+     "s": "images/led-fan-903b-moving.webp"
     }
    ],
    "sizes": [],
