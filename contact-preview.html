@@ -399,7 +399,7 @@ body{background:linear-gradient(180deg,#e9f6f4 0%,#f4f8f3 30%,#fdf5ec 70%,#fdeee
     <div class="b2"><a class="q" href="start.html">Start a Custom Project</a><a class="s" href="products.html">See all products</a></div>
     <ul class="checks"><li>Designed by us</li><li>Shipped to your door</li></ul>
   </div>
-  <div class="vband" aria-label="Some of our products"><div class="vtrack run"><img src="images/banner-tall-3.webp" alt="A range of BE Creative products: garment bags, tzedakah bags, tefillin bags, boxes, acrylic pieces, totes, a desk organizer, USB drives and bencher cards"><img src="images/banner-tall-3.webp" alt="" aria-hidden="true"></div></div></div>
+  <div class="vglow" aria-hidden="true"></div><div class="vband" aria-label="Some of our products"><div class="vtrack run"><img src="images/banner-tall-3.webp" alt="A range of BE Creative products: garment bags, tzedakah bags, tefillin bags, boxes, acrylic pieces, totes, a desk organizer, USB drives and bencher cards"><img src="images/banner-tall-3.webp" alt="" aria-hidden="true"></div></div></div>
 </div></header>
 
 <section class="band how2" id="how"><div class="wrap">
@@ -531,6 +531,16 @@ a.cc:hover{background:rgba(255,255,255,.22);transform:translateY(-2px)}
 .vband{box-shadow:none!important;border-radius:40px!important;background:radial-gradient(ellipse at 30% 25%,rgba(111,211,200,.55),transparent 60%),radial-gradient(ellipse at 75% 80%,rgba(255,171,142,.45),transparent 60%),radial-gradient(ellipse at 60% 50%,rgba(255,224,143,.40),transparent 65%)!important;background-size:100% 100%!important;animation:none!important;
 -webkit-mask-image:linear-gradient(to bottom,transparent,#000 14%,#000 86%,transparent),linear-gradient(to right,transparent,#000 12%,#000 88%,transparent)!important;-webkit-mask-composite:source-in!important;
 mask-image:linear-gradient(to bottom,transparent,#000 14%,#000 86%,transparent),linear-gradient(to right,transparent,#000 12%,#000 88%,transparent)!important;mask-composite:intersect!important}
+</style>
+<style>
+/* wider color glow on both sides of the banner */
+.vband{position:relative;z-index:1}
+.vglow{display:none}
+@supports (display:grid){
+.hero2 .vglow{display:block;position:absolute;z-index:0;pointer-events:none;top:6%;bottom:6%;right:-2%;width:min(760px,56vw);filter:blur(28px);
+background:radial-gradient(ellipse 50% 60% at 50% 30%,rgba(111,211,200,.55),transparent 70%),radial-gradient(ellipse 50% 55% at 50% 80%,rgba(255,171,142,.50),transparent 70%),radial-gradient(ellipse 45% 50% at 50% 55%,rgba(255,224,143,.45),transparent 72%)}
+}
+@media (max-width:860px){.hero2 .vglow{left:-10%;right:-10%;width:auto;top:auto;height:60%;bottom:0}}
 </style>
 </body>
 </html>
